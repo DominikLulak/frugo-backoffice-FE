@@ -31,7 +31,7 @@ export type StockMovementDetail = {
 export type EventLog = {
     id: number;
     eventCode: string;
-    createdAt: string;
+    startedAt: string;
     employeeName: string;
     description: string;
 }
@@ -56,7 +56,7 @@ export type EventLogStep = {
 
 export type EventLogDetail = {
     id: number;
-    createdAt: string;
+    startedAt: string;
     finishedAt: string | null;
     status: string;
     eventCode: string;

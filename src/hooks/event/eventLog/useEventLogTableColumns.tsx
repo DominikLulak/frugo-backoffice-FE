@@ -19,9 +19,9 @@ export default function useEventLogTableColumns({onDetail}:Props):TableColumn<Ev
             render: (eventLog) => eventLog.eventCode
         },
         {
-            key: "createdAt",
+            key: "startedAt",
             header: "Vytvoreno",
-            render: (eventLog) => eventLog.createdAt
+            render: (eventLog) => eventLog.startedAt
         },
         {
             key: "employeeName",
