@@ -61,6 +61,11 @@ export const sidebarGroups: SidebarGroup[] = [
                 path: "/dashboard/shipments",
                 permission: "SHIPMENTS_READ"
             },
+            {
+                label: "Vyskladneni objednavky",
+                path: "/dashboard/orders/pick",
+                permission: "ORDERS_PICK"
+            }
         ]
     },
     {
