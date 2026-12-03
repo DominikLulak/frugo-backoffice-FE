@@ -10,6 +10,10 @@ export type ShipmentPallet = {
     palletNumber: string;
     palletClosed: boolean;
     statusCode: string;
+    locationId: number;
+    warehouseCode: string;
+    sectorCode: string;
+    locationCode: string;
 }
 
 export type ShipmentDetail = {
@@ -18,3 +22,5 @@ export type ShipmentDetail = {
     statusCode: string;
     pallets: ShipmentPallet[];
 }
+
+export type ShipmentProcessingMode = "packing" | "loading";

@@ -62,6 +62,16 @@ export const sidebarGroups: SidebarGroup[] = [
                 permission: "SHIPMENTS_READ"
             },
             {
+                label: "Zabalení zásilek",
+                path: "/dashboard/shipments/packing",
+                permission: "SHIPMENTS_PROCESS"
+            },
+            {
+                label: "Nakládání zásilek",
+                path: "/dashboard/shipments/loading",
+                permission: "SHIPMENTS_PROCESS"
+            },
+            {
                 label: "Vyskladneni objednavky",
                 path: "/dashboard/orders/pick",
                 permission: "ORDERS_PICK"

@@ -31,6 +31,7 @@ export type Location = {
     level: number | null;
     position: number | null;
     canBeOrdered: boolean;
+    terminal: boolean;
 }
 
 export type SectorDetail = {
@@ -77,4 +78,5 @@ export type LocationCreateDto = {
     level: number | null;
     position: number | null;
     canBeOrdered: boolean;
+    terminal: boolean;
 }

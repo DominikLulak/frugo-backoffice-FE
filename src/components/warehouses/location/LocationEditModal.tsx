@@ -20,6 +20,7 @@ export default function LocationEditModal({
     const {
         code, setCode, aisle, setAisle, rack, setRack, level, setLevel,
         position, setPosition, canBeOrdered, setCanBeOrdered,
+        terminal, setTerminal,
         saving, errors, saveError, isEditing, handleSave
     } = useLocationEditForm({
         sectorCode, onClose, onSaved, location, sectorId
@@ -108,6 +109,19 @@ export default function LocationEditModal({
                         <option value="true">Ano</option>
                         <option value="false">Ne</option>
                     </select>
+                </FormField>
+                <FormField label="Koncová lokace">
+                    <select
+                        className={`form-select ${errors.terminal ? "is-invalid" : ""}`}
+                        value={terminal ? "true" : "false"}
+                        onChange={(e) => setTerminal(e.target.value === "true")}
+                    >
+                        <option value="false">Ne</option>
+                        <option value="true">Ano</option>
+                    </select>
+                    {errors.terminal && (
+                        <div className="invalid-feedback">{errors.terminal}</div>
+                    )}
                 </FormField>
             </FormSection>
         </BaseModal>
