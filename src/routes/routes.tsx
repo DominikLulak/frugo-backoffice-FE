@@ -29,6 +29,7 @@ import PurchaseOrderReceivingPage from "../pages/dashboard/purchaseOrders/receiv
 import WarehouseItemMovementPage from "../pages/dashboard/stock/transactions/WarehouseItemMovementPage.tsx";
 import PalletMovementPage from "../pages/dashboard/pallets/transactions/PalletMovementPage.tsx";
 import StockItemSplitPage from "../pages/dashboard/stock/transactions/StockItemSplitPage.tsx";
+import OrderPickingPage from "../pages/dashboard/orders/picking/OrderPickingPage.tsx";
 
 type AppRoute = {
     path: string;
@@ -71,6 +72,11 @@ export const appRoutes: AppRoute[] = [
         path: "orders",
         element: <OrdersPage/>,
         permission: "ORDERS_READ"
+    },
+    {
+        path: "orders/pick",
+        element: <OrderPickingPage/>,
+        permission: "ORDERS_PICK"
     },
     {
         path: "shipments",
