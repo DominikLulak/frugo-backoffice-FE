@@ -8,6 +8,7 @@ type LocationFormData = {
     level: number | null;
     position: number | null;
     canBeOrdered: boolean;
+    terminal: boolean;
 }
 
 type Props = {
@@ -35,7 +36,8 @@ export default function useLocationFormSubmit({
                 rack: data.rack,
                 level: data.level,
                 position: data.position,
-                canBeOrdered: data.canBeOrdered
+                canBeOrdered: data.canBeOrdered,
+                terminal: data.terminal
             }
 
             if(isEditing){

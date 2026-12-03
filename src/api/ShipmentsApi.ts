@@ -19,10 +19,38 @@ export const getShipments = async (
     return apiRequest<Shipment[]>(endpoint)
 }
 
+export const getShipmentsToPack = async (): Promise<Shipment[]> => {
+    return apiRequest<Shipment[]>("/api/admin/shipments/packing");
+}
+
+export const getShipmentsToLoad = async (): Promise<Shipment[]> => {
+    return apiRequest<Shipment[]>("/api/admin/shipments/loading");
+}
+
 export const getShipmentDetail = async (shipmentId: number):Promise<ShipmentDetail> => {
     return apiRequest<ShipmentDetail>(
         `/api/admin/shipments/${shipmentId}`
     )
+}
+
+export const confirmShipmentPalletPacked = async (
+    shipmentId: number,
+    palletId: number
+): Promise<void> => {
+    return apiRequest<void>(
+        `/api/admin/shipments/${shipmentId}/pallets/${palletId}/pack`,
+        {method: "POST"}
+    );
+}
+
+export const confirmShipmentPalletLoaded = async (
+    shipmentId: number,
+    palletId: number
+): Promise<void> => {
+    return apiRequest<void>(
+        `/api/admin/shipments/${shipmentId}/pallets/${palletId}/load`,
+        {method: "POST"}
+    );
 }
 
 export const getPalletItems = async (

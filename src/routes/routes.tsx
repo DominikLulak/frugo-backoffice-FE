@@ -30,6 +30,8 @@ import WarehouseItemMovementPage from "../pages/dashboard/stock/transactions/War
 import PalletMovementPage from "../pages/dashboard/pallets/transactions/PalletMovementPage.tsx";
 import StockItemSplitPage from "../pages/dashboard/stock/transactions/StockItemSplitPage.tsx";
 import OrderPickingPage from "../pages/dashboard/orders/picking/OrderPickingPage.tsx";
+import ShipmentPackingPage from "../pages/dashboard/shipments/transactions/ShipmentPackingPage.tsx";
+import ShipmentLoadingPage from "../pages/dashboard/shipments/transactions/ShipmentLoadingPage.tsx";
 
 type AppRoute = {
     path: string;
@@ -82,6 +84,16 @@ export const appRoutes: AppRoute[] = [
         path: "shipments",
         element: <ShipmentsPage/>,
         permission: "SHIPMENTS_READ"
+    },
+    {
+        path: "shipments/packing",
+        element: <ShipmentPackingPage/>,
+        permission: "SHIPMENTS_PROCESS"
+    },
+    {
+        path: "shipments/loading",
+        element: <ShipmentLoadingPage/>,
+        permission: "SHIPMENTS_PROCESS"
     },
     {
         path: "employees",

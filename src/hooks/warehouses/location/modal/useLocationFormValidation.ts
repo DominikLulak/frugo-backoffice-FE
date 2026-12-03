@@ -5,8 +5,9 @@ export type LocationFormErrors = {
 type Props = {
     code: string;
     canBeOrdered: boolean;
+    terminal: boolean;
 }
- export default function useLocationFormValidation({code, canBeOrdered}:Props){
+ export default function useLocationFormValidation({code, canBeOrdered, terminal}:Props){
     const validateForm = ():LocationFormErrors => {
         const errors: LocationFormErrors = {}
 
@@ -22,6 +23,9 @@ type Props = {
             if(isEmpty){
                 errors[field.key] = `${field.label} musi byt vyplnen`
             }
+        }
+        if(terminal && canBeOrdered){
+            errors.terminal = "Koncová lokace nemůže být současně objednatelná"
         }
         return errors
     }

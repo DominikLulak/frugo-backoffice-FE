@@ -39,6 +39,11 @@ export default function useSectorModalTableColumns({onEdit}:Props):TableColumn<L
             render: (location) => location.canBeOrdered ? "Ano" : "Ne"
         },
         {
+            key: "terminal",
+            header: "Koncová lokace",
+            render: (location) => location.terminal ? "Ano" : "Ne"
+        },
+        {
             key: "actions",
             header: "Akce",
             render: (location) => (
