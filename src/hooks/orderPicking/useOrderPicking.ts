@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useMemo, useState} from "react";
+import {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import type {
     OrderPickingDetailDto,
     PickingOrderItemResultDto,
@@ -8,15 +8,19 @@ import type {
 import {
     closePickingPallet,
     createPickingPallet, finishOrderPicking,
+    claimOrderPicking,
     getOrderPickingDetail,
     getReleasedPickingOrders,
-    pickOrderItem
+    pickOrderItem,
+    releaseOrderPickingClaim,
+    renewOrderPickingClaim
 } from "../../api/OrderPickingApi.ts";
 
 type BusyAction =
     | "pick"
     | "createPallet"
     | "closePallet"
+    | "claim"
     | "finish"
     | null;
 
@@ -24,6 +28,7 @@ const useOrderPicking = () => {
     const [orders, setOrders] = useState<PickingOrderListDto[]>([])
     const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null)
     const [detail, setDetail] = useState<OrderPickingDetailDto | null>(null)
+    const activeOrderIdRef = useRef<number | null>(null)
 
     const [selectedPalletId, setSelectedPalletId] = useState<number | null>(null)
     const [quantity, setQuantity] = useState<number | "">("")
@@ -43,11 +48,15 @@ const useOrderPicking = () => {
             const result = await getReleasedPickingOrders()
             setOrders(result)
 
-            setSelectedOrderId(current =>
-                current !== null && result.some(order => order.orderId === current)
-                    ? current
-                    : null
-            )
+            setSelectedOrderId(current => {
+                const isStillAvailable = current !== null && result.some(
+                    order => order.orderId === current
+                )
+                if (!isStillAvailable && activeOrderIdRef.current === current) {
+                    activeOrderIdRef.current = null
+                }
+                return isStillAvailable ? current : null
+            })
 
             setDetail(current =>
                 current !== null && result.some(
@@ -66,6 +75,19 @@ const useOrderPicking = () => {
             setOrdersLoading(false)
         }
     }, [])
+
+    const handleActionError = useCallback(async (err: unknown, fallback: string) => {
+        const message = err instanceof Error ? err.message : fallback;
+        if (message.includes("409")) {
+            activeOrderIdRef.current = null;
+            setSelectedOrderId(null);
+            setDetail(null);
+            await loadOrders();
+            setError("Rezervace objednávky vypršela. Objednávku mohl převzít jiný pracovník.");
+            return;
+        }
+        setError(message);
+    }, [loadOrders]);
 
     const loadDetail = useCallback(async (orderId: number) => {
         setDetailLodaing(true)
@@ -104,14 +126,77 @@ const useOrderPicking = () => {
     }, [loadOrders]);
 
     const selectedOrder = useCallback(async (orderId: number) => {
-        setSelectedOrderId(orderId)
+        if (busyAction) return
+
+        const previousOrderId = selectedOrderId
+        setBusyAction("claim")
+        setError(null)
+        setSuccessMeassage(null)
+        setSelectedOrderId(null)
         setDetail(null)
         setSelectedPalletId(null)
         setQuantity("")
-        setSuccessMeassage(null)
 
-        await loadDetail(orderId)
-    }, [loadDetail])
+        try {
+            if (previousOrderId !== null && previousOrderId !== orderId) {
+                activeOrderIdRef.current = null
+                await releaseOrderPickingClaim(previousOrderId).catch(() => undefined)
+            }
+
+            await claimOrderPicking(orderId)
+            activeOrderIdRef.current = orderId
+            setSelectedOrderId(orderId)
+            await loadDetail(orderId)
+        } catch (err) {
+            activeOrderIdRef.current = null
+            const message = err instanceof Error ? err.message : "Nepodařilo se rezervovat objednávku."
+            await loadOrders()
+            setError(message.includes("409")
+                ? "Objednávku právě vyskladňuje jiný pracovník."
+                : message
+            )
+        } finally {
+            setBusyAction(null)
+        }
+    }, [busyAction, loadDetail, loadOrders, selectedOrderId])
+
+    useEffect(() => {
+        if (selectedOrderId === null) return;
+
+        const orderId = selectedOrderId;
+        let heartbeatInProgress = false;
+        const heartbeat = async () => {
+            if (heartbeatInProgress) return;
+            heartbeatInProgress = true;
+            try {
+                await renewOrderPickingClaim(orderId);
+            } catch (err) {
+                const message = err instanceof Error ? err.message : "";
+                if (message.includes("409")) {
+                    activeOrderIdRef.current = null;
+                    setSelectedOrderId(current => current === orderId ? null : current);
+                    setDetail(current => current?.orderId === orderId ? null : current);
+                    void loadOrders().finally(() => {
+                        setError("Rezervace objednávky vypršela. Objednávku mohl převzít jiný pracovník.");
+                    });
+                } else {
+                    setError("Nepodařilo se obnovit rezervaci objednávky. Zkontrolujte připojení.");
+                }
+            } finally {
+                heartbeatInProgress = false;
+            }
+        };
+
+        const intervalId = window.setInterval(() => void heartbeat(), 30_000);
+        return () => window.clearInterval(intervalId);
+    }, [loadOrders, selectedOrderId]);
+
+    useEffect(() => () => {
+        const orderId = activeOrderIdRef.current;
+        if (orderId !== null) {
+            void releaseOrderPickingClaim(orderId).catch(() => undefined);
+        }
+    }, []);
 
     const activeTask: PickingTaskDto | null = useMemo(() => {
         return detail?.tasks.find(task => task.remainingQuantity > 0) ?? null
@@ -180,16 +265,12 @@ const useOrderPicking = () => {
 
             await Promise.all([
                 loadDetail(detail.orderId),
-                loadOrders
+                loadOrders()
             ])
 
             return result;
         }catch (err){
-            setError(
-                err instanceof Error
-                    ? err.message
-                    : "Pri vyskladeni polozky nastala chyba"
-            )
+            await handleActionError(err, "Při vyskladnění položky nastala chyba.")
             return null
         }finally {
             setBusyAction(null)
@@ -200,6 +281,7 @@ const useOrderPicking = () => {
         detail,
         loadDetail,
         loadOrders,
+        handleActionError,
         quantity,
         selectedPalletId
     ])
@@ -222,15 +304,11 @@ const useOrderPicking = () => {
 
             await loadDetail(detail.orderId)
         }catch (err){
-            setError(
-                err instanceof Error
-                    ? err.message
-                    : "Nepodarilo se vztvorit paletu"
-            )
+            await handleActionError(err, "Nepodařilo se vytvořit paletu.")
         }finally {
             setBusyAction(null)
         }
-    }, [busyAction, detail, loadDetail])
+    }, [busyAction, detail, handleActionError, loadDetail])
 
     const closeSelectedPallet = useCallback(async () => {
         if(
@@ -257,15 +335,11 @@ const useOrderPicking = () => {
 
             await loadDetail(detail.orderId)
         }catch (err){
-            setError(
-                err instanceof Error
-                    ? err.message
-                    : "Nepodarilo se uzavrit paletu"
-            )
+            await handleActionError(err, "Nepodařilo se uzavřít paletu.")
         }finally {
             setBusyAction(null)
         }
-    }, [busyAction, detail, loadDetail, selectedPalletId])
+    }, [busyAction, detail, handleActionError, loadDetail, selectedPalletId])
 
     const finishPicking = useCallback(async () => {
         if(busyAction || !detail || !allItemsPicked){
@@ -278,6 +352,7 @@ const useOrderPicking = () => {
 
         try {
             await finishOrderPicking(detail.orderId)
+            activeOrderIdRef.current = null
 
             setSuccessMeassage(
                 `Vyskladneni objednavky ${detail.orderNumber} bylo dokonceno`
@@ -289,15 +364,11 @@ const useOrderPicking = () => {
 
             await loadOrders()
         }catch (err){
-            setError(
-                err instanceof Error
-                    ? err.message
-                    : "Nepodarilo se dokonci vyskladneni objednavky"
-            )
+            await handleActionError(err, "Nepodařilo se dokončit vyskladnění objednávky.")
         }finally {
             setBusyAction(null)
         }
-    }, [allItemsPicked, busyAction, detail, loadOrders])
+    }, [allItemsPicked, busyAction, detail, handleActionError, loadOrders])
 
     return {
         orders,

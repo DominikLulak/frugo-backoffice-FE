@@ -12,6 +12,18 @@ export const getReleasedPickingOrders = async (): Promise<PickingOrderListDto[]>
     return apiRequest<PickingOrderListDto[]>(BASE_ENDPOINT);
 }
 
+export const claimOrderPicking = async (orderId: number): Promise<void> => {
+    return apiRequest<void>(`${BASE_ENDPOINT}/${orderId}/claim`, {method: "POST"});
+}
+
+export const renewOrderPickingClaim = async (orderId: number): Promise<void> => {
+    return apiRequest<void>(`${BASE_ENDPOINT}/${orderId}/claim/heartbeat`, {method: "POST"});
+}
+
+export const releaseOrderPickingClaim = async (orderId: number): Promise<void> => {
+    return apiRequest<void>(`${BASE_ENDPOINT}/${orderId}/claim`, {method: "DELETE"});
+}
+
 export const getOrderPickingDetail = async (orderId: number):Promise<OrderPickingDetailDto> => {
     return apiRequest<OrderPickingDetailDto>(
         `${BASE_ENDPOINT}/${orderId}`

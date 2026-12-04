@@ -40,7 +40,16 @@ export default function OrderPickingPage(){
                 </div>
 
                 <div className="col-xl-8">
-                    {!picking.selectedOrderId && (
+                    {picking.busyAction === "claim" && !picking.selectedOrderId && (
+                        <div className="card">
+                            <div className="card-body d-flex align-items-center">
+                                <span className="spinner-border spinner-border-sm me-2" />
+                                Rezervuji objednávku…
+                            </div>
+                        </div>
+                    )}
+
+                    {!picking.selectedOrderId && picking.busyAction !== "claim" && (
                         <div className="card">
                             <div className="card-body text-muted">
                                 Vyberte objednavku ze seznamu
