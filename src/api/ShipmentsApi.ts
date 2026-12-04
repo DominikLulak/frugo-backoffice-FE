@@ -27,10 +27,41 @@ export const getShipmentsToLoad = async (): Promise<Shipment[]> => {
     return apiRequest<Shipment[]>("/api/admin/shipments/loading");
 }
 
+const getProcessingClaimEndpoint = (mode: "packing" | "loading", shipmentId: number) =>
+    `/api/admin/shipments/${mode}/${shipmentId}/claim`;
+
+export const claimShipmentProcessing = async (
+    mode: "packing" | "loading",
+    shipmentId: number
+): Promise<void> => {
+    return apiRequest<void>(getProcessingClaimEndpoint(mode, shipmentId), {method: "POST"});
+}
+
+export const renewShipmentProcessingClaim = async (
+    mode: "packing" | "loading",
+    shipmentId: number
+): Promise<void> => {
+    return apiRequest<void>(`${getProcessingClaimEndpoint(mode, shipmentId)}/heartbeat`, {method: "POST"});
+}
+
+export const releaseShipmentProcessingClaim = async (
+    mode: "packing" | "loading",
+    shipmentId: number
+): Promise<void> => {
+    return apiRequest<void>(getProcessingClaimEndpoint(mode, shipmentId), {method: "DELETE"});
+}
+
 export const getShipmentDetail = async (shipmentId: number):Promise<ShipmentDetail> => {
     return apiRequest<ShipmentDetail>(
         `/api/admin/shipments/${shipmentId}`
     )
+}
+
+export const getShipmentProcessingDetail = async (
+    mode: "packing" | "loading",
+    shipmentId: number
+): Promise<ShipmentDetail> => {
+    return apiRequest<ShipmentDetail>(`/api/admin/shipments/${mode}/${shipmentId}`);
 }
 
 export const confirmShipmentPalletPacked = async (

@@ -40,7 +40,16 @@ export default function ShipmentProcessingPage({mode}: Props) {
                 </div>
 
                 <div className="col-xl-8">
-                    {processing.selectedShipmentId === null && (
+                    {processing.busyAction === "claim" && processing.selectedShipmentId === null && (
+                        <div className="card">
+                            <div className="card-body d-flex align-items-center">
+                                <span className="spinner-border spinner-border-sm me-2" />
+                                Rezervuji zásilku…
+                            </div>
+                        </div>
+                    )}
+
+                    {processing.selectedShipmentId === null && processing.busyAction !== "claim" && (
                         <div className="card">
                             <div className="card-body text-muted">Vyberte zásilku ze seznamu.</div>
                         </div>
