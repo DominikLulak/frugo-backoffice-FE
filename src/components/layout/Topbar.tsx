@@ -1,4 +1,6 @@
+import {useState} from "react";
 import {useNavigate} from "react-router-dom";
+import ChangePasswordModal from "./ChangePasswordModal.tsx";
 import "./Layout.css"
 
 type Props = {
@@ -7,6 +9,7 @@ type Props = {
 
 export default function Topbar({toggleSidebar}: Props){
     const navigate = useNavigate()
+    const [showChangePassword, setShowChangePassword] = useState(false)
 
     const username = localStorage.getItem("username") || "Uzivatel"
 
@@ -30,10 +33,25 @@ export default function Topbar({toggleSidebar}: Props){
 
                 <ul className="dropdown-menu dropdown-menu-end">
                     <li>
+                        <button
+                            className="dropdown-item"
+                            type="button"
+                            onClick={() => setShowChangePassword(true)}
+                        >
+                            Změnit heslo
+                        </button>
+                    </li>
+                    <li><hr className="dropdown-divider" /></li>
+                    <li>
                         <button className="dropdown-item text-danger" onClick={logout}>Odhlásit</button>
                     </li>
                 </ul>
             </div>
+
+            <ChangePasswordModal
+                show={showChangePassword}
+                onClose={() => setShowChangePassword(false)}
+            />
         </div>
     )
 
