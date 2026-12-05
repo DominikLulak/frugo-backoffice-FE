@@ -1,6 +1,10 @@
 import type {Shipment, ShipmentDetail} from "../types/shipment.ts";
 import type {PalletDetail} from "../types/pallet.ts";
 import {apiRequest} from "./ApiClient.ts";
+import {downloadPdf} from "./PdfApi.ts";
+
+export const downloadShipmentPdf = (shipmentId: number, shipmentNumber: string): Promise<void> =>
+    downloadPdf(`/api/admin/shipments/${shipmentId}/pdf`, `shipment-${shipmentNumber}.pdf`);
 
 export const getShipments = async (
     shipmentNumber: string = "",

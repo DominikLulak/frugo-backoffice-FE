@@ -1,12 +1,14 @@
 import type {Order} from "../../types/order.ts";
 import type {TableColumn} from "../../components/common/Table.tsx";
 import DetailButton from "../../components/common/buttons/DetailButton.tsx";
+import PdfButton from "../../components/common/buttons/PdfButton.tsx";
 
 type Props = {
     onDetail: (order: Order) => void;
+    onDownloadPdf: (order: Order) => Promise<void>;
 }
 
-export default function useOrderTableColumns({onDetail}:Props):TableColumn<Order>[]{
+export default function useOrderTableColumns({onDetail, onDownloadPdf}:Props):TableColumn<Order>[]{
     return [
         {
             key: "orderNumber",
@@ -36,6 +38,7 @@ export default function useOrderTableColumns({onDetail}:Props):TableColumn<Order
                     <DetailButton
                         onClick={() => onDetail(order)}
                     />
+                    <PdfButton onClick={() => onDownloadPdf(order)} />
                 </div>
             )
         }

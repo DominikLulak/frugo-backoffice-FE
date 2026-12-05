@@ -6,6 +6,10 @@ import type {
     OrderUpdateDto
 } from "../types/order.ts";
 import {apiRequest} from "./ApiClient.ts";
+import {downloadPdf} from "./PdfApi.ts";
+
+export const downloadOrderPdf = (orderId: number, orderNumber: string): Promise<void> =>
+    downloadPdf(`/api/admin/orders/${orderId}/pdf`, `order-${orderNumber}.pdf`);
 
 export const getOrders = async (
     orderNumber: string = "",

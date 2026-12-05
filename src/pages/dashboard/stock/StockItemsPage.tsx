@@ -7,6 +7,7 @@ import useStockItemColumns from "../../../hooks/stockItems/useStockItemColumns.t
 import PageHeader from "../../../components/common/PageHeader.tsx";
 import Filters from "../../../components/common/filters/Filters.tsx";
 import Table from "../../../components/common/Table.tsx";
+import {downloadWarehouseItemQrLabel} from "../../../api/StockApi.ts";
 
 export default function StockItemsPage(){
     const {
@@ -25,8 +26,18 @@ export default function StockItemsPage(){
         await fetchStockItems(true, filters)
     }
 
+    const handleDownloadLabel = async (stockItem: StockItem) => {
+        try {
+            await downloadWarehouseItemQrLabel(stockItem.id, stockItem.etiNumber);
+        } catch (error) {
+            console.error("Warehouse item label download failed:", error);
+            window.alert("Nepodařilo se stáhnout QR štítek skladové položky.");
+        }
+    }
+
     const columns = useStockItemColumns({
-        onDetail: stockItemModal.openDetail
+        onDetail: stockItemModal.openDetail,
+        onDownloadLabel: handleDownloadLabel
     })
 
     return(

@@ -8,6 +8,7 @@ import PageHeader from "../../../components/common/PageHeader.tsx";
 import Filters from "../../../components/common/filters/Filters.tsx";
 import Table from "../../../components/common/Table.tsx";
 import OrderCreateModal from "../../../components/orders/OrderCreateModal.tsx";
+import {downloadOrderPdf} from "../../../api/OrdersApi.ts";
 
 export default function OrdersPage(){
     const {
@@ -30,8 +31,18 @@ export default function OrdersPage(){
         await fetchOrders(true, filters)
     }
 
+    const handleDownloadPdf = async (order: Order) => {
+        try {
+            await downloadOrderPdf(order.id, order.orderNumber);
+        } catch (error) {
+            console.error("Order PDF download failed:", error);
+            window.alert("Nepodařilo se stáhnout PDF objednávky.");
+        }
+    }
+
     const columns = useOrderTableColumns({
-        onDetail: openDetail
+        onDetail: openDetail,
+        onDownloadPdf: handleDownloadPdf
     })
 
     return(

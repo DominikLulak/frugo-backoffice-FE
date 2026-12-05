@@ -1,12 +1,14 @@
 import type {Location} from "../../../../types/warehouse.ts";
 import type {TableColumn} from "../../../../components/common/Table.tsx";
 import EditButton from "../../../../components/common/buttons/EditButton.tsx";
+import PdfButton from "../../../../components/common/buttons/PdfButton.tsx";
 
 type Props = {
     onEdit: (location: Location) => void;
+    onDownloadLabel: (location: Location) => Promise<void>;
 }
 
-export default function useSectorModalTableColumns({onEdit}:Props):TableColumn<Location>[]{
+export default function useSectorModalTableColumns({onEdit, onDownloadLabel}:Props):TableColumn<Location>[]{
     return [
         {
             key: "code",
@@ -51,6 +53,7 @@ export default function useSectorModalTableColumns({onEdit}:Props):TableColumn<L
                     <EditButton
                         onClick={() => onEdit(location)}
                     />
+                    <PdfButton onClick={() => onDownloadLabel(location)} />
                 </div>
             )
         },

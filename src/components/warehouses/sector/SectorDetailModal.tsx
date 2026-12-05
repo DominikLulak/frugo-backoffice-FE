@@ -7,6 +7,7 @@ import useSectorModalTableColumns from "../../../hooks/warehouses/sector/modal/u
 import KeyValueTable from "../../common/KeyValueTable.tsx";
 import Table from "../../common/Table.tsx";
 import LocationEditModal from "../location/LocationEditModal.tsx";
+import {downloadLocationQrLabel} from "../../../api/WarehouseApi.ts";
 
 type Props = {
     sector: SectorDetail;
@@ -26,7 +27,15 @@ export default function SectorDetailModal({
 
     const sections = useSectorDetailSection(sector);
     const columns = useSectorModalTableColumns({
-        onEdit: openEdit
+        onEdit: openEdit,
+        onDownloadLabel: async location => {
+            try {
+                await downloadLocationQrLabel(location.id, location.code);
+            } catch (error) {
+                console.error("Location label download failed:", error);
+                window.alert("Nepodařilo se stáhnout QR štítek lokace.");
+            }
+        }
     })
 
     return(

@@ -1,12 +1,14 @@
 import type {Pallet} from "../../types/pallet.ts";
 import type {TableColumn} from "../../components/common/Table.tsx";
 import DetailButton from "../../components/common/buttons/DetailButton.tsx";
+import PdfButton from "../../components/common/buttons/PdfButton.tsx";
 
 type Props = {
     onDetail: (pallet: Pallet) => void;
+    onDownloadLabel: (pallet: Pallet) => Promise<void>;
 }
 
-export default function usePalletsColumns({onDetail}:Props):TableColumn<Pallet>[]{
+export default function usePalletsColumns({onDetail, onDownloadLabel}:Props):TableColumn<Pallet>[]{
     return [
         {
             key: "palletNumber",
@@ -31,6 +33,7 @@ export default function usePalletsColumns({onDetail}:Props):TableColumn<Pallet>[
                     <DetailButton
                         onClick={() => onDetail(pallet)}
                     />
+                    <PdfButton onClick={() => onDownloadLabel(pallet)} />
                 </div>
             )
         },

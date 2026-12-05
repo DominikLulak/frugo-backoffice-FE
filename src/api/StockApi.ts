@@ -1,5 +1,9 @@
 import type {MoveStockItemDto, SplitStockItemDto, StockItem, StockItemDetail} from "../types/stock.ts";
 import {apiRequest} from "./ApiClient.ts";
+import {downloadPdf} from "./PdfApi.ts";
+
+export const downloadWarehouseItemQrLabel = (warehouseItemId: number, etiNumber: string): Promise<void> =>
+    downloadPdf(`/api/admin/pdf-labels/warehouse-items/${warehouseItemId}.pdf`, `label-${etiNumber}.pdf`);
 
 export const getStockItems = async (
     productCode: string = "",
