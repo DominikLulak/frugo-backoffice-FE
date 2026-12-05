@@ -1,3 +1,5 @@
+import "../../modal.css";
+
 type Props = {
     title: string;
     onClose: () => void;

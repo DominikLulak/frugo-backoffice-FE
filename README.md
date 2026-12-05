@@ -58,11 +58,12 @@ Stav obrazovek je spravován pomocí React hooks. Přihlašovací token a opráv
 ```powershell
 
 npm test
+npm run test:e2e
 npm run build
 npm run lint
 ```
 
-Frontendové unit testy používají Vitest a React Testing Library; aktuálně je jich 10. Pokrývají kontrolu oprávnění, ochranu tras a validaci a průběh změny hesla. End-to-end testy zatím nejsou přidány. Profilování Lighthouse a výsledek optimalizace jsou shrnuté v technické dokumentaci.
+Frontendové unit testy používají Vitest a React Testing Library. End-to-end testy používají Playwright a pokrývají přihlášení, ochranu dashboardu a změnu hesla; před prvním během nainstalujte prohlížeč příkazem `npx playwright install chromium`. Testy spouštějí aplikaci na testovacím serveru a odpovědi API nahrazují testovacími daty, takže nevyžadují backend ani databázi. Profilování Lighthouse a výsledek optimalizace jsou shrnuté v technické dokumentaci.
 
 ## Dokumentace
 
