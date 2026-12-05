@@ -32,7 +32,9 @@ Formuláře používají vlastní validační hooks, které kontrolují požadov
 
 Po instalaci závislostí se frontend spustí příkazy `npm ci` a `npm run dev`. V kořenové složce musí být `.env.local` s hodnotou `VITE_API_URL`, například `http://localhost:8080`. Před použitím musí běžet backend a PostgreSQL.
 
-Projekt poskytuje příkazy `npm run build` a `npm run lint`. V aktuálním frontendovém repozitáři nejsou automatizované unit ani end-to-end testy a zatím není doloženo profilování pomocí Lighthouse nebo DevTools. Tyto body je potřeba doplnit a zaznamenat před odevzdáním; samotné úspěšné sestavení nenahrazuje testy chování aplikace.
+Projekt poskytuje příkazy `npm test`, `npm run build` a `npm run lint`. Automatizované unit testy používají Vitest a React Testing Library. Aktuálně je 10 testů ve 3 souborech; pokrývají kontrolu oprávnění, ochranu tras, validaci změny hesla a úspěšné i chybové API odpovědi. End-to-end testy zatím nejsou přidány.
+
+Profilování Lighthouse proběhlo nad produkčním sestavením na vstupní přihlašovací stránce. Výsledné skóre výkonu je 100; FCP a LCP byly 1,1 s, TBT 0 ms a CLS 0. Po rozdělení dashboardových obrazovek do samostatně načítaných chunků klesl přenesený objem při načtení vstupní stránky z 297 KiB na 148 KiB a odhad nepoužitého JavaScriptu z 193 KiB na 64 KiB. Hlavní JS chunk se při sestavení zmenšil z přibližně 951 kB na 324 kB před kompresí. Výsledky platí pro tuto trasu a konkrétní lokální běh; dashboardové transakční stránky je vhodné při dalším ověřování změřit také.
 
 ### Použité nástroje
 

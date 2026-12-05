@@ -50,6 +50,6 @@ Vite standardně nabízí aplikaci na `http://localhost:5173`, což odpovídá C
 
 - Token i oprávnění jsou uchovávány v `localStorage`; při změně autentizačního řešení je potřeba upravit přihlášení, API klienta i route guard.
 - Některé API moduly volají `fetch` samostatně, zatímco ostatní používají `apiRequest`; při úpravách chování autentizace a chybových stavů zkontrolujte oba způsoby.
-- Automatizované frontendové unit ani end-to-end testy zatím v repozitáři nejsou. Dostupné kontroly jsou `npm run build` a `npm run lint`.
+- Automatizované frontendové unit testy používají Vitest a React Testing Library; end-to-end testy zatím v repozitáři nejsou. Výsledek profilování Lighthouse je zaznamenán v technické dokumentaci.
 - Stručná technická dokumentace pro semestrální práci je v `docs/technicka-dokumentace.pdf` a její editovatelný zdroj v `docs/technicka-dokumentace.md`.
-- Tento přehled vychází ze zdrojového kódu a konfigurace; build ani lint nebyly při jeho aktualizaci spuštěny.
+- Automatizované unit testy a produkční build byly ověřeny; kompletní lint aktuálně hlásí chyby v hooks.

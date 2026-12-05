@@ -56,11 +56,13 @@ Stav obrazovek je spravován pomocí React hooks. Přihlašovací token a opráv
 ## Kontrola projektu
 
 ```powershell
+
+npm test
 npm run build
 npm run lint
 ```
 
-Repozitář nyní neobsahuje automatizované frontendové unit ani end-to-end testy. To je známá mezera vzhledem k požadavkům semestrální práce.
+Frontendové unit testy používají Vitest a React Testing Library; aktuálně je jich 10. Pokrývají kontrolu oprávnění, ochranu tras a validaci a průběh změny hesla. End-to-end testy zatím nejsou přidány. Profilování Lighthouse a výsledek optimalizace jsou shrnuté v technické dokumentaci.
 
 ## Dokumentace
 
