@@ -8,6 +8,7 @@ export const getStockItems = async (
     productType: string = "",
     etiNumber: string = "",
     warehouseCode: string = "",
+    terminal: boolean | null = null
 ):Promise<StockItem[]> => {
     const params = new URLSearchParams();
 
@@ -17,6 +18,7 @@ export const getStockItems = async (
     if(productType) params.append("productType", productType);
     if(etiNumber) params.append("etiNumber", etiNumber);
     if(warehouseCode) params.append("warehouseCode", warehouseCode);
+    if(terminal !== null) params.append("isTerminal", String(terminal));
 
     const query = params.toString()
     const endpoint = `/api/admin/products/stock${query ? `?${query}` : ""}`

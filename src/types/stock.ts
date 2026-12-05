@@ -11,7 +11,8 @@ export type StockItem = {
     availableQuantity: number;
     expirationDate: string;
     warehouseCode: string;
-    locationCode: string
+    locationCode: string;
+    terminal: boolean;
 };
 
 export type StockItemDetail = {
@@ -42,6 +43,7 @@ export type StockItemDetail = {
 
     warehouseCode: string;
     locationCode: string;
+    terminal: boolean;
 };
 
 export type MoveStockItemDto = {

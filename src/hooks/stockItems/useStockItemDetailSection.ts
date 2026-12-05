@@ -46,6 +46,7 @@ export default function useStockItemDetailSection(
             rows: [
                 {label: "Sklad", value: stockItem.warehouseCode},
                 {label: "Lokace", value: stockItem.locationCode},
+                {label: "Uzavreno", value: stockItem.terminal ? "Ano" : "Ne"}
             ]
         }
     ]
