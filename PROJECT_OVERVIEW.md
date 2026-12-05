@@ -40,7 +40,7 @@ Dashboard obsahuje sekce skladových položek (včetně přesunu a rozdělení),
 Po instalaci závislostí:
 
 ```powershell
-npm install
+npm ci
 npm run dev
 ```
 
@@ -50,5 +50,6 @@ Vite standardně nabízí aplikaci na `http://localhost:5173`, což odpovídá C
 
 - Token i oprávnění jsou uchovávány v `localStorage`; při změně autentizačního řešení je potřeba upravit přihlášení, API klienta i route guard.
 - Některé API moduly volají `fetch` samostatně, zatímco ostatní používají `apiRequest`; při úpravách chování autentizace a chybových stavů zkontrolujte oba způsoby.
-- `README.md` stále obsahuje výchozí text šablony React/Vite; tento dokument popisuje vlastní aplikaci.
-- Tento přehled vychází z aktuálního zdrojového kódu a konfigurace; build ani lint nebyly spuštěny.
+- Automatizované frontendové unit ani end-to-end testy zatím v repozitáři nejsou. Dostupné kontroly jsou `npm run build` a `npm run lint`.
+- Stručná technická dokumentace pro semestrální práci je v `docs/technicka-dokumentace.pdf` a její editovatelný zdroj v `docs/technicka-dokumentace.md`.
+- Tento přehled vychází ze zdrojového kódu a konfigurace; build ani lint nebyly při jeho aktualizaci spuštěny.

@@ -1,73 +1,69 @@
-# React + TypeScript + Vite
+# Frugo Backoffice
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontendová SPA aplikace pro správu skladu, objednávek a souvisejících procesů systému Frugo.
 
-Currently, two official plugins are available:
+## Technologie
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19, TypeScript 6 a Vite 8
+- React Router 7
+- Bootstrap 5 a Bootstrap Icons
+- REST API backendu Frugo
 
-## React Compiler
+## Spuštění
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Požadavky: Node.js a npm. Backend Frugo a PostgreSQL musí být spuštěné zvlášť.
 
-## Expanding the ESLint configuration
+1. Nainstalujte závislosti:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+   ```powershell
+   npm ci
+   ```
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+2. V kořenové složce vytvořte `.env.local` s URL backendu:
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+   ```dotenv
+   VITE_API_URL=http://localhost:8080
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+3. Spusťte vývojový server:
+
+   ```powershell
+   npm run dev
+   ```
+
+Vite obvykle zpřístupní aplikaci na `http://localhost:5173`.
+
+## Funkce
+
+- Produkty, skladové položky, lokace a palety
+- Nákupní objednávky a příjem zboží
+- Objednávky, vyskladnění, balení a nakládání zásilek
+- Zákazníci, dodavatelé, zaměstnanci a číselníky
+- Role, oprávnění, historie stavů a event log
+- PDF dokumenty a skenování QR kódů
+
+## Struktura
+
+- `src/pages` – obrazovky aplikace
+- `src/components` – sdílené a doménové komponenty
+- `src/hooks` – logika načítání, formulářů a transakcí
+- `src/api` – HTTP komunikace s backendem
+- `src/types` – TypeScript typy pro data API
+- `src/routes/routes.tsx` – chráněné obrazovky a jejich oprávnění
+
+Stav obrazovek je spravován pomocí React hooks. Přihlašovací token a oprávnění se ukládají do `localStorage`.
+
+## Kontrola projektu
+
+```powershell
+npm run build
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Repozitář nyní neobsahuje automatizované frontendové unit ani end-to-end testy. To je známá mezera vzhledem k požadavkům semestrální práce.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Dokumentace
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- [Technická dokumentace (PDF)](docs/technicka-dokumentace.pdf)
+- [Technická dokumentace – zdroj](docs/technicka-dokumentace.md)
+- [Přehled projektu](PROJECT_OVERVIEW.md)
