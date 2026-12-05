@@ -55,5 +55,20 @@ export default function useStockItemFilters({
             placeholder: "Kod skladu",
             onChange: (value) => updateFilters("warehouseCode", value)
         },
+        {
+            name: "terminal",
+            type: "select",
+            value: filters.terminal === null ? "" : String(filters.terminal),
+            placeholder: "Vse",
+            options: [
+                {label: "Uzavrene", value: "true"},
+                {label: "Neuzavrene", value: "false"},
+            ],
+            onChange: (value) =>
+                updateFilters(
+                    "terminal",
+                    value === "" ? null : value === "true"
+                )
+        }
     ]
 }

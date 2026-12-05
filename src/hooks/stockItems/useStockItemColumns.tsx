@@ -69,6 +69,11 @@ export default function useStockItemColumns({onDetail}:Props):TableColumn<StockI
             render: (stockItem) => stockItem.locationCode
         },
         {
+            key: "terminal",
+            header: "Uzavreno",
+            render: (stockItem) => stockItem.terminal ? "Ano" : "Ne"
+        },
+        {
             key: "actions",
             header: "Akce",
             render: (stockItem) => (

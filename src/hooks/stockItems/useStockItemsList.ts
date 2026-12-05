@@ -9,6 +9,7 @@ export type StockItemsFiltersState = {
     productType: string;
     etiNumber: string;
     warehouseCode: string;
+    terminal: boolean | null;
 }
 
 const initialFilters: StockItemsFiltersState = {
@@ -17,7 +18,8 @@ const initialFilters: StockItemsFiltersState = {
     name: "",
     productType: "",
     etiNumber: "",
-    warehouseCode: ""
+    warehouseCode: "",
+    terminal: null
 }
 
 export default function useStockItemsList(){
@@ -52,7 +54,8 @@ export default function useStockItemsList(){
                     filterValue?.name ?? "",
                     filterValue?.productType ?? "",
                     filterValue?.etiNumber ?? "",
-                    filterValue?.warehouseCode ?? ""
+                    filterValue?.warehouseCode ?? "",
+                    filterValue?.terminal ?? null
                 )
                 : await getStockItems()
 
