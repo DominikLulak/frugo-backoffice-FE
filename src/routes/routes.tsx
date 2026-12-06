@@ -1,30 +1,39 @@
-import type {ReactNode} from "react";
-import StockItemsPage from "../pages/dashboard/stock/StockItemsPage.tsx";
-import ProductsPage from "../pages/dashboard/products/ProductsPage.tsx";
-import OrdersPage from "../pages/dashboard/orders/OrdersPage.tsx";
+import {Suspense, type ReactNode} from "react";
 import {Route} from "react-router-dom";
 import ProtectedRoute from "../components/auth/ProtectedRoute.tsx";
-import PalletPage from "../pages/dashboard/pallets/PalletPage.tsx";
-import ShipmentsPage from "../pages/dashboard/shipments/ShipmentsPage.tsx";
-import EmployeePage from "../pages/dashboard/employees/EmployeePage.tsx";
-import DepartmentPage from "../pages/dashboard/employees/DepartmentPage.tsx";
-import CustomerPage from "../pages/dashboard/customers/CustomerPage.tsx";
-import SupplierPage from "../pages/dashboard/suppliers/SupplierPage.tsx";
-import PurchaseOrderPage from "../pages/dashboard/purchaseOrders/PurchaseOrderPage.tsx";
-import WarehousePage from "../pages/dashboard/warehouses/WarehousePage.tsx";
-import SectorTypePage from "../pages/dashboard/warehouses/SectorTypePage.tsx";
-import ShiftPage from "../pages/dashboard/referenceData/ShiftPage.tsx";
-import PackagingPage from "../pages/dashboard/referenceData/PackagingPage.tsx";
-import StatusPage from "../pages/dashboard/referenceData/StatusPage.tsx";
-import CountryPage from "../pages/dashboard/referenceData/CountryPage.tsx";
-import EtiSequencePage from "../pages/dashboard/referenceData/EtiSequencePage.tsx";
-import RolePage from "../pages/dashboard/rbac/RolePage.tsx";
-import UserPage from "../pages/dashboard/rbac/UserPage.tsx";
-import ModulePage from "../pages/dashboard/rbac/ModulePage.tsx";
-import StockMovementPage from "../pages/dashboard/event/StockMovementPage.tsx";
-import EventLogPage from "../pages/dashboard/event/EventLogPage.tsx";
-import PurchaseOrderStatusHistoryPage from "../pages/dashboard/event/PurchaseOrderStatusHistoryPage.tsx";
-import OrderStatusHistoryPage from "../pages/dashboard/event/OrderStatusHistoryPage.tsx";
+import {
+    StockItemsPage,
+    ProductsPage,
+    OrdersPage,
+    PalletPage,
+    ShipmentsPage,
+    EmployeePage,
+    DepartmentPage,
+    CustomerPage,
+    SupplierPage,
+    PurchaseOrderPage,
+    WarehousePage,
+    SectorTypePage,
+    ShiftPage,
+    PackagingPage,
+    StatusPage,
+    CountryPage,
+    EtiSequencePage,
+    RolePage,
+    UserPage,
+    ModulePage,
+    StockMovementPage,
+    EventLogPage,
+    PurchaseOrderStatusHistoryPage,
+    OrderStatusHistoryPage,
+    PurchaseOrderReceivingPage,
+    WarehouseItemMovementPage,
+    PalletMovementPage,
+    StockItemSplitPage,
+    OrderPickingPage,
+    ShipmentPackingPage,
+    ShipmentLoadingPage,
+} from "./lazyRouteComponents.tsx";
 
 type AppRoute = {
     path: string;
@@ -39,9 +48,24 @@ export const appRoutes: AppRoute[] = [
         permission: "STOCKS_READ"
     },
     {
+        path: "stock/items/move",
+        element: <WarehouseItemMovementPage/>,
+        permission: "STOCKS_MOVE"
+    },
+    {
+        path: "stock/items/split",
+        element: <StockItemSplitPage/>,
+        permission: "STOCKS_SPLIT"
+    },
+    {
         path: "pallets",
         element: <PalletPage/>,
         permission: "STOCKS_READ"
+    },
+    {
+        path: "pallets/move",
+        element: <PalletMovementPage/>,
+        permission: "STOCKS_MOVE"
     },
     {
         path: "products",
@@ -54,9 +78,24 @@ export const appRoutes: AppRoute[] = [
         permission: "ORDERS_READ"
     },
     {
+        path: "orders/pick",
+        element: <OrderPickingPage/>,
+        permission: "ORDERS_PICK"
+    },
+    {
         path: "shipments",
         element: <ShipmentsPage/>,
         permission: "SHIPMENTS_READ"
+    },
+    {
+        path: "shipments/packing",
+        element: <ShipmentPackingPage/>,
+        permission: "SHIPMENTS_PROCESS"
+    },
+    {
+        path: "shipments/loading",
+        element: <ShipmentLoadingPage/>,
+        permission: "SHIPMENTS_PROCESS"
     },
     {
         path: "employees",
@@ -82,6 +121,11 @@ export const appRoutes: AppRoute[] = [
         path: "purchaseOrders",
         element: <PurchaseOrderPage/>,
         permission: "PURCHASE_ORDERS_READ"
+    },
+    {
+        path: "purchaseOrders/receiving",
+        element: <PurchaseOrderReceivingPage/>,
+        permission: "PURCHASE_ORDERS_MANAGE"
     },
     {
         path: "warehouses",
@@ -162,7 +206,9 @@ export function renderAppRoutes(){
             path={route.path}
             element={
                 <ProtectedRoute permission={route.permission}>
-                    {route.element}
+                    <Suspense fallback={<div className="p-4 text-center" role="status">Načítání stránky…</div>}>
+                        {route.element}
+                    </Suspense>
                 </ProtectedRoute>
             }
         />

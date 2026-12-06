@@ -7,6 +7,7 @@ import usePalletsColumns from "../../../hooks/pallets/usePalletsColumns.tsx";
 import PageHeader from "../../../components/common/PageHeader.tsx";
 import Filters from "../../../components/common/filters/Filters.tsx";
 import Table from "../../../components/common/Table.tsx";
+import {downloadPalletQrLabel} from "../../../api/PalletsApi.ts";
 
 export default function PalletPage(){
     const {
@@ -25,8 +26,18 @@ export default function PalletPage(){
         await fetchPallets(true, filters)
     }
 
+    const handleDownloadLabel = async (pallet: Pallet) => {
+        try {
+            await downloadPalletQrLabel(pallet.id, pallet.palletNumber);
+        } catch (error) {
+            console.error("Pallet label download failed:", error);
+            window.alert("Nepodařilo se stáhnout QR štítek palety.");
+        }
+    }
+
     const columns = usePalletsColumns({
-        onDetail: palletModal.openDetail
+        onDetail: palletModal.openDetail,
+        onDownloadLabel: handleDownloadLabel
     })
 
     return(

@@ -7,6 +7,10 @@ import type {
     WarehouseSectorCreateDto
 } from "../types/warehouse.ts";
 import {apiRequest} from "./ApiClient.ts";
+import {downloadPdf} from "./PdfApi.ts";
+
+export const downloadLocationQrLabel = (locationId: number, locationCode: string): Promise<void> =>
+    downloadPdf(`/api/admin/pdf-labels/locations/${locationId}.pdf`, `label-${locationCode}.pdf`);
 
 export const getWarehouses = async (): Promise<Warehouse[]> => {
     return apiRequest<Warehouse[]>(

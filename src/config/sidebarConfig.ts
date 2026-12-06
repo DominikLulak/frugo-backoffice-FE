@@ -4,63 +4,137 @@ export type SidebarItem = {
     permission: string;
 }
 
-export type SidebarGroup = {
+export type SidebarSection = {
+    label: string;
+    items: SidebarItem[];
+}
+
+export type SidebarGroupBase = {
     id: string;
     label: string;
-    items: SidebarItem[]
 }
+
+export type SidebarGroup = SidebarGroupBase & (
+    | {sections: SidebarSection[]; items?: never}
+    | {items: SidebarItem[]; sections?: never}
+    )
 
 export const sidebarGroups: SidebarGroup[] = [
     {
         id: "stock",
         label: "Sklad",
-        items:[
+        sections:[
             {
-                label: "Produkty",
-                path: "/dashboard/products",
-                permission: "PRODUCTS_READ"
+                label: "Přehledy",
+                items: [
+                    {
+                        label: "Produkty",
+                        path: "/dashboard/products",
+                        permission: "PRODUCTS_READ"
+                    },
+                    {
+                        label: "Položky na skladě",
+                        path: "/dashboard/stock/items",
+                        permission: "STOCKS_READ"
+                    },
+                    {
+                        label: "Palety",
+                        path: "/dashboard/pallets",
+                        permission: "STOCKS_READ"
+                    }
+                ]
             },
             {
-                label: "Polozky na sklade",
-                path: "/dashboard/stock/items",
-                permission: "STOCKS_READ"
-            },
-            {
-                label: "Palety",
-                path: "/dashboard/pallets",
-                permission: "STOCKS_READ"
-            },
+                label: "Transakce",
+                items: [
+                    {
+                        label: "Přesun položky",
+                        path: "/dashboard/stock/items/move",
+                        permission: "STOCKS_MOVE"
+                    },
+                    {
+                        label: "Rozdělení položky",
+                        path: "/dashboard/stock/items/split",
+                        permission: "STOCKS_SPLIT"
+                    },
+                    {
+                        label: "Přesun palety",
+                        path: "/dashboard/pallets/move",
+                        permission: "STOCKS_MOVE"
+                    },
+                ]
+            }
         ]
     },
     {
         id: "orders",
         label: "Objednavky a zasilky",
-        items: [
+        sections: [
             {
-                label: "Obejdnavky",
-                path: "/dashboard/orders",
-                permission: "ORDERS_READ"
+                label: "Přehledy",
+                items: [
+                    {
+                        label: "Objednávky",
+                        path: "/dashboard/orders",
+                        permission: "ORDERS_READ"
+                    },
+                    {
+                        label: "Zásilky",
+                        path: "/dashboard/shipments",
+                        permission: "SHIPMENTS_READ"
+                    }
+                ]
             },
             {
-                label: "Zasilky",
-                path: "/dashboard/shipments",
-                permission: "SHIPMENTS_READ"
-            },
+                label: "Transakce",
+                items: [
+                    {
+                        label: "Vyskladnění objednávky",
+                        path: "/dashboard/orders/pick",
+                        permission: "ORDERS_PICK"
+                    },
+                    {
+                        label: "Zabalení zásilky",
+                        path: "/dashboard/shipments/packing",
+                        permission: "SHIPMENTS_PROCESS"
+                    },
+                    {
+                        label: "Nakládání zásilky",
+                        path: "/dashboard/shipments/loading",
+                        permission: "SHIPMENTS_PROCESS"
+                    },
+                ]
+            }
         ]
     },
     {
         id: "purchaseOrders",
         label: "Nakupni objednavky",
-        items: [
+        sections: [
             {
-                label: "Nakupni objednavky",
-                path: "/dashboard/purchaseOrders",
-                permission: "PURCHASE_ORDERS_READ"
+                label: "Přehledy",
+                items: [
+                    {
+                        label: "Nákupní objednávky",
+                        path: "/dashboard/purchaseOrders",
+                        permission: "PURCHASE_ORDERS_READ"
+                    },
+                    {
+                        label: "Dodavatelé",
+                        path: "/dashboard/suppliers",
+                        permission: "SUPPLIERS_READ"
+                    }
+                ]
             },
             {
-                label: "Dodavatele",
-                path: "/dashboard/suppliers",
-                permission: "SUPPLIERS_READ"
+                label: "Transakce",
+                items: [
+                    {
+                        label: "Příjem nákupní objednávky",
+                        path: "/dashboard/purchaseOrders/receiving",
+                        permission: "PURCHASE_ORDERS_MANAGE"
+                    }
+                ]
             }
         ]
     },

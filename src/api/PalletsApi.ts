@@ -1,5 +1,9 @@
-import type {Pallet, PalletDetail} from "../types/pallet.ts";
+import type {MovePalletDto, Pallet, PalletDetail} from "../types/pallet.ts";
 import {apiRequest} from "./ApiClient.ts";
+import {downloadPdf} from "./PdfApi.ts";
+
+export const downloadPalletQrLabel = (palletId: number, palletNumber: string): Promise<void> =>
+    downloadPdf(`/api/admin/pdf-labels/pallets/${palletId}.pdf`, `label-${palletNumber}.pdf`);
 
 export const getPallets = async (
     palletNumber: string = "",
@@ -23,5 +27,17 @@ export const getPalletDetail = async (
 ):Promise<PalletDetail> => {
     return apiRequest<PalletDetail>(
         `/api/admin/pallets/${palletId}/items`
+    )
+}
+
+export const movePallet = async (
+    data: MovePalletDto
+):Promise<void> => {
+    return apiRequest<void>(
+        `/api/admin/pallets/move`,
+        {
+            method: "POST",
+            body: data
+        }
     )
 }

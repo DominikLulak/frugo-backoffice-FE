@@ -1,12 +1,14 @@
 import type {StockItem} from "../../types/stock.ts";
 import type {TableColumn} from "../../components/common/Table.tsx";
 import DetailButton from "../../components/common/buttons/DetailButton.tsx";
+import PdfButton from "../../components/common/buttons/PdfButton.tsx";
 
 type Props = {
     onDetail: (stockItem: StockItem) => void;
+    onDownloadLabel: (stockItem: StockItem) => Promise<void>;
 }
 
-export default function useStockItemColumns({onDetail}:Props):TableColumn<StockItem>[]{
+export default function useStockItemColumns({onDetail, onDownloadLabel}:Props):TableColumn<StockItem>[]{
     return[
         {
             key: "categoryCode",
@@ -69,6 +71,11 @@ export default function useStockItemColumns({onDetail}:Props):TableColumn<StockI
             render: (stockItem) => stockItem.locationCode
         },
         {
+            key: "terminal",
+            header: "Uzavreno",
+            render: (stockItem) => stockItem.terminal ? "Ano" : "Ne"
+        },
+        {
             key: "actions",
             header: "Akce",
             render: (stockItem) => (
@@ -76,6 +83,7 @@ export default function useStockItemColumns({onDetail}:Props):TableColumn<StockI
                     <DetailButton
                         onClick={() => onDetail(stockItem)}
                     />
+                    <PdfButton onClick={() => onDownloadLabel(stockItem)} />
                 </div>
             )
         },

@@ -10,6 +10,7 @@ export type OrderItem = {
     id: number;
     productId: number;
     warehouseItemId: number;
+    productCode: string;
 
     orderNumber: string;
     warehouseItemCategoryCode: string;

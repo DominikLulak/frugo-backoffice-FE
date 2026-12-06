@@ -1,5 +1,5 @@
 import {useLocation} from "react-router-dom";
-import {type SidebarGroup, sidebarGroups} from "../../config/sidebarConfig.ts";
+import {type SidebarSection, sidebarGroups} from "../../config/sidebarConfig.ts";
 import {hasPermission} from "../../utils/permissions.ts";
 import {useState} from "react";
 import SidebarLink from "./SidebarLink.tsx";
@@ -7,15 +7,26 @@ import SidebarLink from "./SidebarLink.tsx";
 export default function Sidebar(){
     const location = useLocation()
 
-    const visibleGroups: SidebarGroup[] = sidebarGroups.map((group) => ({
-        ...group,
-        items: group.items.filter((item) => hasPermission(item.permission)),
-    }))
-        .filter((group) => group.items.length > 0);
+    const visibleGroups = sidebarGroups.map((group) => {
+        const sections: SidebarSection[] = group.sections ?? [
+            {label: "", items: group.items ?? []}
+        ];
+
+        return {
+            id: group.id,
+            label: group.label,
+            sections: sections
+                .map((section) => ({
+                    ...section,
+                    items: section.items.filter((item) => hasPermission(item.permission)),
+                }))
+                .filter((section) => section.items.length > 0),
+        };
+    }).filter((group) => group.sections.length > 0);
 
     const [openGroups, setOpenGroups] = useState<string[]>(() =>
-        visibleGroups.filter((group) => group.items.some((item) =>
-            location.pathname === item.path
+        visibleGroups.filter((group) => group.sections.some((section) =>
+            section.items.some((item) => location.pathname === item.path)
         ))
             .map((group) => group.id)
     );
@@ -45,8 +56,8 @@ export default function Sidebar(){
                     {visibleGroups.map((group) => {
                         const isOpen = openGroups.includes(group.id)
 
-                        const hasActiveItem = group.items.some(
-                            (item) => item.path === location.pathname
+                        const hasActiveItem = group.sections.some((section) =>
+                            section.items.some((item) => item.path === location.pathname)
                         )
 
                         return(
@@ -65,12 +76,21 @@ export default function Sidebar(){
 
                                 {isOpen && (
                                     <div className="ms-3 mb-2">
-                                        {group.items.map((item) => (
-                                            <SidebarLink
-                                                key={item.path}
-                                                to={item.path}
-                                                label={item.label}
-                                            />
+                                        {group.sections.map((section) => (
+                                            <div key={`${group.id}-${section.label || "items"}`}>
+                                                {section.label && (
+                                                    <div className="small text-uppercase text-secondary fw-semibold mt-3 mb-2">
+                                                        {section.label}
+                                                    </div>
+                                                )}
+                                                {section.items.map((item) => (
+                                                    <SidebarLink
+                                                        key={item.path}
+                                                        to={item.path}
+                                                        label={item.label}
+                                                    />
+                                                ))}
+                                            </div>
                                         ))}
                                     </div>
                                 )}

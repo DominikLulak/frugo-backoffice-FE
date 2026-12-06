@@ -14,7 +14,9 @@ export default function useEventLogSection(
             title: "Zakladni informace",
             rows: [
                 {label: "ID", value: eventLog.id},
-                {label: "Datum a cas", value: eventLog.createdAt},
+                {label: "Datum a cas", value: eventLog.startedAt},
+                {label: "Datum dokonceni", value: eventLog.finishedAt ?? "-"},
+                {label: "Stav", value: eventLog.status},
                 {label: "Kod udalosti", value: eventLog.eventCode},
                 {label: "Nazev udalosti", value: eventLog.eventName}
             ]

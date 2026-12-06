@@ -20,13 +20,14 @@ export default function useLocationEditForm({
     const [level, setLevel] = useState<number | "">(location?.level ?? "")
     const [position, setPosition] = useState<number | "">(location?.position ?? "")
     const [canBeOrdered, setCanBeOrdered] = useState(location?.canBeOrdered ?? false)
+    const [terminal, setTerminal] = useState(location?.terminal ?? false)
 
     const [errors, setErrors] = useState<LocationFormErrors>({})
     const [codeManuallyEdited, setCodeManuallyEdited] = useState(false)
 
     const isEditing = location !== null
 
-    const {validateForm} = useLocationFormValidation({code, canBeOrdered})
+    const {validateForm} = useLocationFormValidation({code, canBeOrdered, terminal})
 
     const {saving, saveError, handleSubmit} = useLocationFormSubmit({
         locationId: location?.id ?? 0, sectorId, onSaved, onClose, isEditing
@@ -69,13 +70,14 @@ export default function useLocationEditForm({
             rack: rack === "" ? null : rack,
             level: level === "" ? null : level,
             position: position === "" ? null : position,
-            canBeOrdered
+            canBeOrdered,
+            terminal
         })
     }
 
     return{
         code, setCode: handleCodeChange, aisle, setAisle, rack, setRack, level, setLevel,
-        position, setPosition, canBeOrdered, setCanBeOrdered,
+        position, setPosition, canBeOrdered, setCanBeOrdered, terminal, setTerminal,
         saving, errors, saveError, isEditing, handleSave
     }
 }
