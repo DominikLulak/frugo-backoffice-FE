@@ -40,26 +40,15 @@ export const updateRole = async (
     )
 }
 
-export const addPermissionToRole = async (
+export const updateRolePermissions = async (
     roleId: number,
-    permissionId: number
+    permissionIds: number[]
 ):Promise<void> => {
     return apiRequest<void>(
-        `/api/admin/roles/${roleId}/permissions/${permissionId}`,
+        `/api/admin/roles/${roleId}/permissions`,
         {
-            method: "POST"
-        }
-    )
-}
-
-export const removePermissionFromRole = async (
-    roleId: number,
-    permissionId: number
-):Promise<void> => {
-    return apiRequest<void>(
-        `/api/admin/roles/${roleId}/permissions/${permissionId}`,
-        {
-            method: "DELETE"
+            method: "PUT",
+            body: {permissionIds}
         }
     )
 }
