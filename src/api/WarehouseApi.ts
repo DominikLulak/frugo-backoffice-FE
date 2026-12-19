@@ -6,15 +6,15 @@ import type {
     WarehouseDetail, WarehouseSector,
     WarehouseSectorCreateDto
 } from "../types/warehouse.ts";
-import {apiRequest} from "./ApiClient.ts";
+import {apiRequest, buildQueryString} from "./ApiClient.ts";
 import {downloadPdf} from "./PdfApi.ts";
 
 export const downloadLocationQrLabel = (locationId: number, locationCode: string): Promise<void> =>
     downloadPdf(`/api/admin/pdf-labels/locations/${locationId}.pdf`, `label-${locationCode}.pdf`);
 
-export const getWarehouses = async (): Promise<Warehouse[]> => {
+export const getWarehouses = async (filters: {code?: string; name?: string; description?: string} = {}): Promise<Warehouse[]> => {
     return apiRequest<Warehouse[]>(
-        `/api/admin/warehouses`
+        `/api/admin/warehouses${buildQueryString(filters)}`
     )
 }
 

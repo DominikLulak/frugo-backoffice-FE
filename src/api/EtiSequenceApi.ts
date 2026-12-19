@@ -1,9 +1,9 @@
 import type {EtiSequence} from "../types/etiSequence.ts";
-import {apiRequest} from "./ApiClient.ts";
+import {apiRequest, buildQueryString} from "./ApiClient.ts";
 
-export const getEtiSequences = async ():Promise<EtiSequence[]> => {
+export const getEtiSequences = async (filters: {code?: string; description?: string; lastNumber?: number | string} = {}):Promise<EtiSequence[]> => {
 
     return apiRequest<EtiSequence[]>(
-        `/api/admin/etiSeq`
+        `/api/admin/etiSeq${buildQueryString(filters)}`
     )
 }

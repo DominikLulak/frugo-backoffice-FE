@@ -4,10 +4,11 @@ import ChangePasswordModal from "./ChangePasswordModal.tsx";
 import "./Layout.css"
 
 type Props = {
-    toggleSidebar: () => void
+    toggleSidebar: () => void;
+    title?: string;
 }
 
-export default function Topbar({toggleSidebar}: Props){
+export default function Topbar({toggleSidebar, title}: Props){
     const navigate = useNavigate()
     const [showChangePassword, setShowChangePassword] = useState(false)
 
@@ -20,7 +21,10 @@ export default function Topbar({toggleSidebar}: Props){
 
     return(
         <div className="bg-white border-bottom px-4 d-flex align-items-center justify-content-between topbar">
-            <button className="btn btn-outline-secondary" onClick={toggleSidebar}>☰</button>
+            <div className="d-flex align-items-center gap-3">
+                <button className="btn btn-outline-secondary" onClick={toggleSidebar}>☰</button>
+                {title && <h1 className="h5 mb-0">{title}</h1>}
+            </div>
 
             <div className="dropdown">
                 <button

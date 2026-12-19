@@ -1,10 +1,10 @@
 import type {Packaging, PackagingCreateDto} from "../types/product.ts";
-import {apiRequest} from "./ApiClient.ts";
+import {apiRequest, buildQueryString} from "./ApiClient.ts";
 
-export const getPackaging = async ():Promise<Packaging[]> => {
+export const getPackaging = async (filters: {code?: string; name?: string; description?: string} = {}):Promise<Packaging[]> => {
 
     return apiRequest<Packaging[]>(
-        `/api/admin/warehouses/packaging`
+        `/api/admin/warehouses/packaging${buildQueryString(filters)}`
     )
 }
 

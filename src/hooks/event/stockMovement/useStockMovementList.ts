@@ -8,6 +8,8 @@ export type StockMovementFiltersState = {
     fromLocation: string;
     toLocation: string;
     employeeNumber: string;
+    createdAt: string;
+    quantity: string;
 }
 
 const initialFilters: StockMovementFiltersState = {
@@ -15,7 +17,9 @@ const initialFilters: StockMovementFiltersState = {
     etiNumber: "",
     fromLocation: "",
     toLocation: "",
-    employeeNumber: ""
+    employeeNumber: "",
+    createdAt: "",
+    quantity: ""
 }
 
 export default function useStockMovementList(){
@@ -49,7 +53,9 @@ export default function useStockMovementList(){
                     filterValue?.etiNumber ?? "",
                     filterValue?.fromLocation ?? "",
                     filterValue?.toLocation ?? "",
-                    filterValue?.employeeNumber ?? ""
+                    filterValue?.employeeNumber ?? "",
+                    filterValue?.createdAt ?? "",
+                    filterValue?.quantity ?? ""
                 )
                 : await getStockMovements()
 

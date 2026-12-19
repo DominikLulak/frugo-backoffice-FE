@@ -1,9 +1,9 @@
 import type {SectorType, SectorTypeCreateDto} from "../types/warehouse.ts";
-import {apiRequest} from "./ApiClient.ts";
+import {apiRequest, buildQueryString} from "./ApiClient.ts";
 
-export const getSectorTypes = async (): Promise<SectorType[]> => {
+export const getSectorTypes = async (filters: {code?: string; name?: string; description?: string} = {}): Promise<SectorType[]> => {
     return apiRequest<SectorType[]>(
-        `/api/admin/warehouses/sectorTypes`
+        `/api/admin/warehouses/sectorTypes${buildQueryString(filters)}`
     )
 }
 

@@ -5,6 +5,7 @@ export type TableColumn<T> = {
     key: string;
     header: string;
     render: (item: T) => ReactNode
+    filter?: ReactNode;
 }
 
 type Props<T> = {
@@ -30,6 +31,8 @@ export default function Table<T>({
     className,
     getRowClassName
 }:Props<T>){
+    const hasFilterRow = columns.some((column) => column.filter !== undefined);
+
     return(
         <div className="table-scroll-container">
             {error && (
@@ -50,6 +53,15 @@ export default function Table<T>({
                                 </th>
                             ))}
                         </tr>
+                        {hasFilterRow && (
+                            <tr className="table-filter-row">
+                                {columns.map((column) => (
+                                    <th key={column.key} scope="col">
+                                        {column.filter ?? null}
+                                    </th>
+                                ))}
+                            </tr>
+                        )}
                     </thead>
 
                     <tbody>

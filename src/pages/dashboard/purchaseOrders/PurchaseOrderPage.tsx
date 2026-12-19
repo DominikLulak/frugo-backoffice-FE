@@ -9,7 +9,7 @@ import useDeletePurchaseOrder from "../../../hooks/purchaseOrder/page/useDeleteP
 import usePurchaseOrderTableColumns from "../../../hooks/purchaseOrder/page/usePurchaseOrderTableColumns.tsx";
 import PageHeader from "../../../components/common/PageHeader.tsx";
 import Filters from "../../../components/common/filters/Filters.tsx";
-import Table from "../../../components/common/Table.tsx";
+import FilteredTable from "../../../components/common/FilteredTable.tsx";
 import {downloadPurchaseOrderPdf} from "../../../api/PurchaseOrderApi.ts";
 
 export default function PurchaseOrderPage(){
@@ -53,6 +53,7 @@ export default function PurchaseOrderPage(){
         <div className="container-fluid">
             <PageHeader
                 title="Nakupni objednavky"
+                showTitle={false}
                 actionLabel="Pridat nakupni objednavku"
                 onAction={purchaseOrderModal.openCreate}
             />
@@ -62,7 +63,7 @@ export default function PurchaseOrderPage(){
                 onSubmit={handleFilter}
             />
 
-            <Table<PurchaseOrder>
+            <FilteredTable<PurchaseOrder> endpoint="/api/admin/purchaseOrders" onReload={async () => { await handleFilter() }}
                 columns={columns}
                 data={purchaseOrders}
                 getRowKey={(purchaseOrder) => purchaseOrder.id}

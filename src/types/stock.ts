@@ -4,7 +4,7 @@ export type StockItem = {
     productType: string;
     productName: string;
     productCode: string;
-    palletNumber: string;
+    palletNumber: string | null;
     etiNumber: string;
     quantity: number;
     allocatedQuantity: number;
@@ -15,6 +15,14 @@ export type StockItem = {
     terminal: boolean;
 };
 
+export type StockItemSearchPage = {
+    content: StockItem[];
+    page: number;
+    size: number;
+    totalElements: number;
+    totalPages: number;
+}
+
 export type StockItemDetail = {
     id: number;
 
@@ -23,7 +31,7 @@ export type StockItemDetail = {
     productName: string;
     productCode: string;
 
-    palletNumber: string;
+    palletNumber: string | null;
     etiNumber: string;
 
     packagingType: string;

@@ -1,10 +1,10 @@
 import type {Shift, ShiftCreateDto} from "../types/referenceData.ts";
-import {apiRequest} from "./ApiClient.ts";
+import {apiRequest, buildQueryString} from "./ApiClient.ts";
 
-export const getShifts = async (): Promise<Shift[]> => {
+export const getShifts = async (filters: {code?: string; description?: string} = {}): Promise<Shift[]> => {
 
     return apiRequest<Shift[]>(
-        `/api/admin/shifts`
+        `/api/admin/shifts${buildQueryString(filters)}`
     )
 }
 

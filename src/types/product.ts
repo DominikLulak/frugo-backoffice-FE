@@ -11,6 +11,7 @@ export type Product = {
     availableStock: number;
     reorderPoint: number;
     minimumStock: number;
+    stockStatus: "ORDER" | "LOW" | "OK";
 }
 
 export type Category = {

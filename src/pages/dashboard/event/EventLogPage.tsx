@@ -3,12 +3,18 @@ import EventLogModal from "../../../components/event/EventLogModal.tsx";
 import useEventLogList from "../../../hooks/event/eventLog/useEventLogList.ts";
 import useEventLogTableColumns from "../../../hooks/event/eventLog/useEventLogTableColumns.tsx";
 import useEventLogModal from "../../../hooks/event/eventLog/useEventLogModal.ts";
-import PageHeader from "../../../components/common/PageHeader.tsx";
-import Table from "../../../components/common/Table.tsx";
+import FilteredTable from "../../../components/common/FilteredTable.tsx";
+import Filters, {createTextFilterFields} from "../../../components/common/filters/Filters.tsx";
+import {useState} from "react";
+import type {EventLogFilters} from "../../../hooks/event/eventLog/useEventLogList.ts";
 
 export default function EventLogPage(){
 
-    const {eventLogs, loading, loadError} = useEventLogList()
+    const {eventLogs, fetchEventLogs, loading, loadError} = useEventLogList()
+    const [filters, setFilters] = useState<EventLogFilters>({id: "", eventCode: "", employeeName: "", description: ""});
+    const filterFields = createTextFilterFields(filters,
+        {id: "ID eventu", eventCode: "Kód eventu", employeeName: "Zaměstnanec", description: "Popis"},
+        (field, value) => setFilters(previous => ({...previous, [field]: value})));
     const {selectedEventLog, openDetail, closeDetail} = useEventLogModal()
 
     const columns = useEventLogTableColumns({
@@ -17,11 +23,8 @@ export default function EventLogPage(){
 
     return(
         <div className="container-fluid">
-            <PageHeader
-                title="Event Log"
-            />
-
-            <Table<EventLog>
+            <Filters fields={filterFields} onSubmit={() => void fetchEventLogs(filters)} />
+            <FilteredTable<EventLog> endpoint="/api/admin/eventLogs" onReload={async () => { await fetchEventLogs(filters) }}
                 columns={columns}
                 data={eventLogs}
                 getRowKey={(eventLog) => eventLog.id}

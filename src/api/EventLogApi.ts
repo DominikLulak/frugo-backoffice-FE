@@ -1,10 +1,10 @@
 import type {EventLog, EventLogDetail} from "../types/event.ts";
-import {apiRequest} from "./ApiClient.ts";
+import {apiRequest, buildQueryString} from "./ApiClient.ts";
 
-export const getEventLogs = async ():Promise<EventLog[]> => {
+export const getEventLogs = async (filters: {id?: string; eventCode?: string; employeeName?: string; description?: string} = {}):Promise<EventLog[]> => {
 
     return apiRequest<EventLog[]>(
-        `/api/admin/eventLogs`
+        `/api/admin/eventLogs${buildQueryString(filters)}`
     )
 }
 

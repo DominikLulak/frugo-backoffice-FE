@@ -1,9 +1,9 @@
 import type {User, UserDetail} from "../types/role.ts";
-import {apiRequest} from "./ApiClient.ts";
+import {apiRequest, buildQueryString} from "./ApiClient.ts";
 
-export const getUsers = async ():Promise<User[]> => {
+export const getUsers = async (filters: {employeeNumber?: string; loginName?: string; fullName?: string; departmentName?: string; jobPositionName?: string} = {}):Promise<User[]> => {
     return apiRequest<User[]>(
-        `/api/admin/users`
+        `/api/admin/users${buildQueryString(filters)}`
     )
 }
 

@@ -4,9 +4,8 @@ import useShipmentList from "../../../hooks/shipments/useShipmentList.ts";
 import useShipmentFilters from "../../../hooks/shipments/useShipmentFilters.ts";
 import useShipmentModal from "../../../hooks/shipments/useShipmentModal.ts";
 import useShipmentColumns from "../../../hooks/shipments/useShipmentColumns.tsx";
-import PageHeader from "../../../components/common/PageHeader.tsx";
 import Filters from "../../../components/common/filters/Filters.tsx";
-import Table from "../../../components/common/Table.tsx";
+import FilteredTable from "../../../components/common/FilteredTable.tsx";
 import {downloadShipmentPdf} from "../../../api/ShipmentsApi.ts";
 
 export default function ShipmentsPage(){
@@ -39,14 +38,12 @@ export default function ShipmentsPage(){
 
     return(
         <div className="container-fluid">
-            <PageHeader title="Zasilky"/>
-
             <Filters
                 fields={filterFields}
                 onSubmit={handleFilter}
             />
 
-            <Table<Shipment>
+            <FilteredTable<Shipment> endpoint="/api/admin/shipments" onReload={async () => { await handleFilter() }}
                 columns={columns}
                 data={shipments}
                 getRowKey={(shipment) => shipment.id}

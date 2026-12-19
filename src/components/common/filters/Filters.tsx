@@ -24,6 +24,20 @@ type SelectFilterField = {
 
 export type FilterField = TextFilterField | SelectFilterField;
 
+export function createTextFilterFields<T extends Record<string, string>>(
+    values: T,
+    labels: Record<keyof T, string>,
+    onChange: (field: keyof T, value: string) => void
+): FilterField[] {
+    return (Object.keys(values) as (keyof T)[]).map(field => ({
+        name: String(field),
+        type: "text",
+        value: values[field],
+        placeholder: labels[field],
+        onChange: value => onChange(field, value)
+    }));
+}
+
 type Props = {
     fields: FilterField[];
     onSubmit: () => void;
@@ -31,7 +45,7 @@ type Props = {
 
 export default function Filters({fields, onSubmit}:Props){
     return(
-        <div className="row g-2 mb-4">
+        <div className="row g-2 mb-4 legacy-filter-form">
             {fields.map((field) => {
                 if(field.type === "text"){
                     return (

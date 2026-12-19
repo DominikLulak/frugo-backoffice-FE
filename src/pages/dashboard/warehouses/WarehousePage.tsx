@@ -4,17 +4,24 @@ import useWarehouseList from "../../../hooks/warehouses/wh/useWarehouseList.ts";
 import useWarehouseModal from "../../../hooks/warehouses/wh/useWarehouseModal.ts";
 import useWarehouseTableColumns from "../../../hooks/warehouses/wh/useWarehouseTableColumns.tsx";
 import PageHeader from "../../../components/common/PageHeader.tsx";
-import Table from "../../../components/common/Table.tsx";
+import FilteredTable from "../../../components/common/FilteredTable.tsx";
 import WarehouseEditModal from "../../../components/warehouses/wh/WarehouseEditModal.tsx";
+import Filters, {createTextFilterFields} from "../../../components/common/filters/Filters.tsx";
+import {useState} from "react";
+import type {WarehouseFilters} from "../../../hooks/warehouses/wh/useWarehouseList.ts";
 
 export default function WarehousePage(){
     const {warehouses, loading, loadError, fetchWarehouses} = useWarehouseList()
+    const [filters, setFilters] = useState<WarehouseFilters>({code: "", name: "", description: ""});
+    const filterFields = createTextFilterFields(filters,
+        {code: "Kód skladu", name: "Název skladu", description: "Popis"},
+        (field, value) => setFilters(previous => ({...previous, [field]: value})));
     const {
         selectedWarehouse, editingWarehouse, showEditModal,
         openDetail, closeDetail, openCreate, openEdit, closeEdit,
         handleWarehouseSave
     } = useWarehouseModal({
-        onSaved: () => fetchWarehouses()
+        onSaved: () => fetchWarehouses(filters)
     })
 
     const columns = useWarehouseTableColumns({
@@ -26,11 +33,14 @@ export default function WarehousePage(){
         <div className="container-fluid">
             <PageHeader
                 title="Seznam skladu"
+                showTitle={false}
                 actionLabel="Pridat sklad"
                 onAction={openCreate}
             />
 
-            <Table<Warehouse>
+            <Filters fields={filterFields} onSubmit={() => void fetchWarehouses(filters)} />
+
+            <FilteredTable<Warehouse> endpoint="/api/admin/warehouses" onReload={async () => { await fetchWarehouses(filters) }}
                 columns={columns}
                 data={warehouses}
                 getRowKey={(warehouse) => warehouse.id}
@@ -45,7 +55,7 @@ export default function WarehousePage(){
                 show={showEditModal}
                 warehouse={editingWarehouse}
                 onClose={closeEdit}
-                onSaved={() => fetchWarehouses()}
+                onSaved={() => fetchWarehouses(filters)}
             />
 
             {selectedWarehouse && (

@@ -3,7 +3,7 @@ import EmployeeModal from "../../../components/employees/modal/EmployeeModal.tsx
 import useEmployeeList from "../../../hooks/employee/page/useEmployeeList.ts";
 import PageHeader from "../../../components/common/PageHeader.tsx";
 import EmployeeEditModal from "../../../components/employees/modal/EmployeeEditModal.tsx";
-import Table from "../../../components/common/Table.tsx";
+import FilteredTable from "../../../components/common/FilteredTable.tsx";
 import useEmployeeTableColumns from "../../../hooks/employee/page/useEmployeeTableColumns.tsx";
 import useEmployeeModals from "../../../hooks/employee/useEmployeeModals.ts";
 import Filters from "../../../components/common/filters/Filters.tsx";
@@ -45,6 +45,7 @@ export default function EmployeePage(){
         <div className="container-fluid">
             <PageHeader
                 title="Zamestnanci"
+                showTitle={false}
                 actionLabel="Pridat zamestnance"
                 onAction={employeeModals.openCreate}
             />
@@ -56,7 +57,7 @@ export default function EmployeePage(){
             />
 
 
-            <Table<Employee>
+            <FilteredTable<Employee> endpoint="/api/admin/employees" onReload={async () => { await handleFilter() }}
                 columns={columns}
                 data={employees}
                 getRowKey={(employee) => employee.id}

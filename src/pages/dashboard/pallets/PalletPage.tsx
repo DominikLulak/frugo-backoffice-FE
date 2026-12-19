@@ -4,9 +4,8 @@ import usePalletsList from "../../../hooks/pallets/usePalletsList.ts";
 import usePalletFilters from "../../../hooks/pallets/usePalletFilters.ts";
 import usePalletsModal from "../../../hooks/pallets/usePalletsModal.ts";
 import usePalletsColumns from "../../../hooks/pallets/usePalletsColumns.tsx";
-import PageHeader from "../../../components/common/PageHeader.tsx";
 import Filters from "../../../components/common/filters/Filters.tsx";
-import Table from "../../../components/common/Table.tsx";
+import FilteredTable from "../../../components/common/FilteredTable.tsx";
 import {downloadPalletQrLabel} from "../../../api/PalletsApi.ts";
 
 export default function PalletPage(){
@@ -43,16 +42,12 @@ export default function PalletPage(){
     return(
         <div className="container-fluid">
 
-            <PageHeader
-                title="Seznam palet"
-            />
-
             <Filters
                 fields={filterFields}
                 onSubmit={handleFilter}
             />
 
-            <Table<Pallet>
+            <FilteredTable<Pallet> endpoint="/api/admin/pallets" onReload={async () => { await handleFilter() }}
                 columns={columns}
                 data={pallets}
                 getRowKey={(pallet) => pallet.id}

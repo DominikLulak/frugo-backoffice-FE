@@ -1,9 +1,9 @@
 import type {Role, RoleCreateDto, RoleDetail} from "../types/role.ts";
-import {apiRequest} from "./ApiClient.ts";
+import {apiRequest, buildQueryString} from "./ApiClient.ts";
 
-export const getRoles = async ():Promise<Role[]> => {
+export const getRoles = async (filters: {code?: string; name?: string} = {}):Promise<Role[]> => {
     return apiRequest<Role[]>(
-        `/api/admin/roles`
+        `/api/admin/roles${buildQueryString(filters)}`
     )
 }
 

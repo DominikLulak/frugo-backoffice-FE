@@ -159,17 +159,17 @@ export const sidebarGroups: SidebarGroup[] = [
         label: "Administrace",
         items: [
             {
-                label: "Oddeleni",
+                label: "Oddělení",
                 path: "/dashboard/departments",
                 permission: "DEPARTMENTS_READ"
             },
             {
-                label: "Zamestnanci",
+                label: "Zaměstnanci",
                 path: "/dashboard/employees",
                 permission: "EMPLOYEES_READ"
             },
             {
-                label: "Zakaznici",
+                label: "Zákazníci",
                 path: "/dashboard/customers",
                 permission: "CUSTOMERS_READ"
             }
@@ -201,7 +201,7 @@ export const sidebarGroups: SidebarGroup[] = [
         label: "Eventy a pohyby",
         items: [
             {
-                label: "Skladove pohyby",
+                label: "Skladové pohyby",
                 path: "/dashboard/stockMovements",
                 permission: "EVENTS_READ"
             },
@@ -227,7 +227,7 @@ export const sidebarGroups: SidebarGroup[] = [
         label: "Referencni tabulky",
         items: [
             {
-                label: "Smeny",
+                label: "Směny",
                 path: "/dashboard/shifts",
                 permission: "REFERENCE_DATA_READ"
             },
@@ -237,12 +237,12 @@ export const sidebarGroups: SidebarGroup[] = [
                 permission: "REFERENCE_DATA_READ"
             },
             {
-                label: "Zeme",
+                label: "Země",
                 path: "/dashboard/countries",
                 permission: "REFERENCE_DATA_READ"
             },
             {
-                label: "Baleni",
+                label: "Balení",
                 path: "/dashboard/packaging",
                 permission: "REFERENCE_DATA_READ"
             },

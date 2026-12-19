@@ -33,13 +33,6 @@ export default function useStockMovementFilters({filters, updateFilters}:Props):
             onChange: (value) => updateFilters("fromLocation", value)
         },
         {
-            name: "eventCode",
-            type: "text",
-            value: filters.eventCode,
-            placeholder: "Kod eventu",
-            onChange: (value) => updateFilters("eventCode", value)
-        },
-        {
             name: "toLocation",
             type: "text",
             value: filters.toLocation,
@@ -52,6 +45,20 @@ export default function useStockMovementFilters({filters, updateFilters}:Props):
             value: filters.employeeNumber,
             placeholder: "Cislo zamestnance",
             onChange: (value) => updateFilters("employeeNumber", value)
+        },
+        {
+            name: "createdAt",
+            type: "text",
+            value: filters.createdAt,
+            placeholder: "Vytvořeno (datum/čas)",
+            onChange: (value) => updateFilters("createdAt", value)
+        },
+        {
+            name: "quantity",
+            type: "text",
+            value: filters.quantity,
+            placeholder: "Množství",
+            onChange: (value) => updateFilters("quantity", value)
         },
     ]
 }
