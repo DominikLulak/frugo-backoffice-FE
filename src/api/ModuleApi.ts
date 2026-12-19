@@ -1,9 +1,9 @@
 import type {Module, ModuleCreateDto, ModuleDetail, Permission, PermissionCreateDto} from "../types/role.ts";
-import {apiRequest} from "./ApiClient.ts";
+import {apiRequest, buildQueryString} from "./ApiClient.ts";
 
-export const getModules = async ():Promise<Module[]> => {
+export const getModules = async (filters: {code?: string; name?: string} = {}):Promise<Module[]> => {
     return apiRequest<Module[]>(
-        `/api/admin/modules`
+        `/api/admin/modules${buildQueryString(filters)}`
     )
 }
 

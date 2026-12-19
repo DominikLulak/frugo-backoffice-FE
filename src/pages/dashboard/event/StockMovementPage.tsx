@@ -4,9 +4,8 @@ import useStockMovementList from "../../../hooks/event/stockMovement/useStockMov
 import useStockMovementFilters from "../../../hooks/event/stockMovement/useStockMovementFilters.ts";
 import useStockMovementModal from "../../../hooks/event/stockMovement/useStockMovementModal.ts";
 import useStockMovementColumns from "../../../hooks/event/stockMovement/useStockMovementColumns.tsx";
-import PageHeader from "../../../components/common/PageHeader.tsx";
 import Filters from "../../../components/common/filters/Filters.tsx";
-import Table from "../../../components/common/Table.tsx";
+import FilteredTable from "../../../components/common/FilteredTable.tsx";
 
 export default function StockMovementPage(){
     const {stockMovements, filters, updateFilters, fetchStockMovements, loading, loadError} = useStockMovementList()
@@ -27,16 +26,12 @@ export default function StockMovementPage(){
 
     return(
         <div className="container-fluid">
-            <PageHeader
-                title="Skladove pohyby"
-            />
-
             <Filters
                 fields={filteredFields}
                 onSubmit={handleFilter}
             />
 
-            <Table<StockMovement>
+            <FilteredTable<StockMovement> endpoint="/api/admin/stockMovements" onReload={async () => { await handleFilter() }}
                 columns={columns}
                 data={stockMovements}
                 getRowKey={(stockMovement) => stockMovement.id}

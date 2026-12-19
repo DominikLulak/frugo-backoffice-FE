@@ -3,11 +3,13 @@ import useCountriesList from "../../../hooks/referenceData/countries/useCountrie
 import useCountryModal from "../../../hooks/referenceData/countries/useCountryModal.ts";
 import useCountryTableColumns from "../../../hooks/referenceData/countries/useCountryTableColumns.tsx";
 import PageHeader from "../../../components/common/PageHeader.tsx";
-import Table from "../../../components/common/Table.tsx";
+import FilteredTable from "../../../components/common/FilteredTable.tsx";
 import CountryEditModal from "../../../components/referenceData/countries/CountryEditModal.tsx";
+import type {CountryFilters} from "../../../hooks/referenceData/countries/useCountriesList.ts";
 
 export default function CountryPage(){
     const {countries, fetchCountries, loadingCountries, countriesError} = useCountriesList()
+    const filters: CountryFilters = {code: "", name: ""};
     const {
         editingCountry, showEditModal, openEdit, openCreate, closeEdit
     } = useCountryModal()
@@ -20,11 +22,14 @@ export default function CountryPage(){
         <div className="container-fluid">
             <PageHeader
                 title="Seznam zemi"
+                showTitle={false}
                 actionLabel="Pridat novou zemi"
                 onAction={openCreate}
             />
 
-            <Table<Country>
+            <FilteredTable<Country>
+                endpoint="/api/admin/countries"
+                onReload={() => fetchCountries()}
                 columns={columns}
                 data={countries}
                 getRowKey={(country) => country.id}
@@ -39,7 +44,7 @@ export default function CountryPage(){
                 show={showEditModal}
                 country={editingCountry}
                 onClose={closeEdit}
-                onSaved={() => fetchCountries()}
+                onSaved={() => fetchCountries(filters)}
             />
         </div>
     )

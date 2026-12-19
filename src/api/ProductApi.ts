@@ -4,7 +4,8 @@ import {apiRequest} from "./ApiClient.ts";
 export const getProducts = async (
     category: string = "",
     productType: string = "",
-    productCode: string = ""
+    productCode: string = "",
+    stockStatus: string = "ALL"
 ): Promise<Product[]> => {
     const params = new URLSearchParams();
 
@@ -17,6 +18,7 @@ export const getProducts = async (
     if(productCode){
         params.append("productCode", productCode);
     }
+    if(stockStatus && stockStatus !== "ALL") params.append("stockStatus", stockStatus)
 
     const query = params.toString()
     const endpoint = `/api/admin/products${query ? `?${query}` : ""}`

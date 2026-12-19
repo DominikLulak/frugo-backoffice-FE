@@ -4,16 +4,12 @@ import {deleteSupplier, getSuppliers, setSupplierActive} from "../../../api/Supp
 import SupplierModal from "../../../components/purchaseOrders/SupplierModal.tsx";
 import ConfirmDeleteModal from "../../../components/common/modal/ConfirmDeleteModal.tsx";
 import PageHeader from "../../../components/common/PageHeader.tsx";
-import Table, {type TableColumn} from "../../../components/common/Table.tsx";
+import FilteredTable, {type TableColumn} from "../../../components/common/FilteredTable.tsx";
 import EditButton from "../../../components/common/buttons/EditButton.tsx";
 import DeleteButton from "../../../components/common/buttons/DeleteButton.tsx";
 
 export default function SupplierPage(){
     const [suppliers, setSuppliers] = useState<Supplier[]>([])
-
-    const [name, setName] = useState("")
-    const [internalCode, setInternalCode] = useState("")
-    const [active, setActive] = useState<boolean | null>(null)
 
     const [showModal, setShowModal] = useState(false);
     const [editingSupplier, setEditingSupplier] = useState<Supplier | null>(null)
@@ -33,16 +29,8 @@ export default function SupplierPage(){
     }, []);
 
     const fetchSuppliers = async () => {
-        const data = await getSuppliers(
-            name,
-            internalCode,
-            active
-        )
+        const data = await getSuppliers()
         setSuppliers(data)
-    }
-
-    const handleFilter = async () => {
-        await fetchSuppliers()
     }
 
     const openCreateModal = () => {
@@ -146,6 +134,7 @@ export default function SupplierPage(){
         <div className="container-fluid">
             <PageHeader
                 title="Seznam dodavatelu"
+                showTitle={false}
                 actionLabel="Pridat dodavatele"
                 onAction={openCreateModal}
             />
@@ -156,52 +145,7 @@ export default function SupplierPage(){
                 </div>
             )}
 
-            <div className="row g-2 mb-4">
-                <div className="col-md-4">
-                    <input
-                        className="form-control"
-                        placeholder="Nazev dodavatele"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                    />
-                </div>
-                <div className="col-md-4">
-                    <input
-                        className="form-control"
-                        placeholder="Internal code"
-                        value={internalCode}
-                        onChange={(e) => setInternalCode(e.target.value)}
-                    />
-                </div>
-                <div className="col-md-3">
-                    <select
-                        className="form-control"
-                        value={active === null ?"" : String(active)}
-                        onChange={(e) => {
-                            if(e.target.value === ""){
-                                setActive(null)
-                        }else{
-                                setActive(e.target.value === "true")
-                            }
-                        }}
-                    >
-                        <option value="">Vse</option>
-                        <option value="true">Ano</option>
-                        <option value="false">Ne</option>
-                    </select>
-                </div>
-
-                <div className="col-md-1 d-grid">
-                    <button
-                        className="btn btn-primary"
-                        onClick={handleFilter}
-                    >
-                        Filtrovat
-                    </button>
-                </div>
-            </div>
-
-            <Table<Supplier>
+            <FilteredTable<Supplier> endpoint="/api/admin/suppliers" onReload={fetchSuppliers}
                 columns={columns}
                 data={suppliers}
                 getRowKey={(supplier) => supplier.id}

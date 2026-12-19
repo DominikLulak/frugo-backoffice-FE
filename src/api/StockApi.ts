@@ -1,34 +1,18 @@
-import type {MoveStockItemDto, SplitStockItemDto, StockItem, StockItemDetail} from "../types/stock.ts";
+import type {MoveStockItemDto, SplitStockItemDto, StockItem, StockItemDetail, StockItemSearchPage} from "../types/stock.ts";
 import {apiRequest} from "./ApiClient.ts";
 import {downloadPdf} from "./PdfApi.ts";
 
 export const downloadWarehouseItemQrLabel = (warehouseItemId: number, etiNumber: string): Promise<void> =>
     downloadPdf(`/api/admin/pdf-labels/warehouse-items/${warehouseItemId}.pdf`, `label-${etiNumber}.pdf`);
 
-export const getStockItems = async (
-    productCode: string = "",
-    name: string = "",
-    category: string = "",
-    productType: string = "",
-    etiNumber: string = "",
-    warehouseCode: string = "",
-    terminal: boolean | null = null
-):Promise<StockItem[]> => {
-    const params = new URLSearchParams();
-
-    if(productCode) params.append("productCode", productCode);
-    if(name) params.append("name", name);
-    if(category) params.append("category", category);
-    if(productType) params.append("productType", productType);
-    if(etiNumber) params.append("etiNumber", etiNumber);
-    if(warehouseCode) params.append("warehouseCode", warehouseCode);
-    if(terminal !== null) params.append("isTerminal", String(terminal));
-
-    const query = params.toString()
-    const endpoint = `/api/admin/products/stock${query ? `?${query}` : ""}`
-
-    return apiRequest<StockItem[]>(endpoint)
-}
+export const searchStockItems = async (
+    query: string,
+    page: number = 0,
+    size: number = 50
+): Promise<StockItemSearchPage> => apiRequest<StockItemSearchPage>(
+    "/api/admin/products/stock/search",
+    {method: "POST", body: {query, page, size}}
+)
 
 export const getStockItemDetail = async (
     stockItemId: number

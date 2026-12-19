@@ -1,5 +1,5 @@
 import type {Product} from "../../../types/product.ts";
-import {useMemo, useState} from "react";
+import {useState} from "react";
 
 export type StockStatus = "ALL" | "OK" | "LOW" | "ORDER"
 
@@ -13,7 +13,7 @@ const getStockStatus = (product: Product): StockStatus => {
     return "OK"
 }
 
-export default function useProductsTable(products: Product[]){
+export default function useProductsTable(){
     const [stockStatus, setStockStatus] = useState<StockStatus>("ALL")
 
     const getRowClass = (product: Product): string => {
@@ -34,18 +34,8 @@ export default function useProductsTable(products: Product[]){
         return "🟢 Dostatek"
     }
 
-    const filteredProducts = useMemo(() => {
-        if(stockStatus === "ALL"){
-            return products
-        }
-
-        return products.filter(
-            product => getStockStatus(product) === stockStatus
-        )
-    }, [products, stockStatus])
-
     return{
-        stockStatus, setStockStatus, filteredProducts, getStockStatus,
+        stockStatus, setStockStatus, getStockStatus,
         getRowClass, getStockStatusLabel
     }
 }

@@ -2,18 +2,24 @@ type Props = {
     title: string;
     actionLabel?: string;
     onAction?: () => void;
+    showTitle?: boolean;
 }
 
 export default function PageHeader({
     title,
     actionLabel,
-    onAction
+    onAction,
+    showTitle = true
 }:Props){
-    return(
-        <div className="d-flex justify-content-between align-items-center mb-4">
-            <h1>{title}</h1>
+    const hasAction = Boolean(actionLabel && onAction);
 
-            {actionLabel && onAction && (
+    if (!showTitle && !hasAction) return null;
+
+    return(
+        <div className={`d-flex ${showTitle ? "justify-content-between" : "justify-content-end"} align-items-center mb-4`}>
+            {showTitle && <h1>{title}</h1>}
+
+            {hasAction && (
                 <button
                     type="button"
                     className="btn btn-success"

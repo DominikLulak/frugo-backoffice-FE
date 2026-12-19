@@ -8,7 +8,7 @@ import CustomerFilters from "../../../components/customers/CustomerFilters.tsx";
 import PageHeader from "../../../components/common/PageHeader.tsx";
 import useCustomers from "../../../hooks/customers/useCustomers.ts";
 import useDeleteCustomer from "../../../hooks/customers/useDeleteCustomer.ts";
-import Table, {type TableColumn} from "../../../components/common/Table.tsx";
+import FilteredTable, {type TableColumn} from "../../../components/common/FilteredTable.tsx";
 import DetailButton from "../../../components/common/buttons/DetailButton.tsx";
 import EditButton from "../../../components/common/buttons/EditButton.tsx";
 import DeleteButton from "../../../components/common/buttons/DeleteButton.tsx";
@@ -116,6 +116,7 @@ export default function CustomerPage(){
         <div className="container-fluid">
             <PageHeader
                 title="Zakaznici"
+                showTitle={false}
                 actionLabel="Pridat zakaznika"
                 onAction={openCreateModal}
             />
@@ -136,7 +137,7 @@ export default function CustomerPage(){
                 onSubmit={handleFilter}
             />
 
-            <Table<Customer>
+            <FilteredTable<Customer> endpoint="/api/admin/customers" onReload={async () => { await fetchCustomers(true, filters) }}
                 columns={columns}
                 data={customers}
                 getRowKey={(customer) => customer.id}

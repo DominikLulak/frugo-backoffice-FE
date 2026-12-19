@@ -4,7 +4,7 @@ import useProductsFilters from "../../../hooks/products/productsPage/useProducts
 import useProductTableColumns from "../../../hooks/products/productsPage/useProductTableColumns.tsx";
 import PageHeader from "../../../components/common/PageHeader.tsx";
 import Filters from "../../../components/common/filters/Filters.tsx";
-import Table from "../../../components/common/Table.tsx";
+import FilteredTable from "../../../components/common/FilteredTable.tsx";
 import ProductEditModal from "../../../components/products/ProductEditModal.tsx";
 import useProductsTable from "../../../hooks/products/productsPage/useProductsTable.ts";
 
@@ -18,8 +18,8 @@ export default function ProductsPage(){
         openCreate, openEdit, closeEdit, handleToggleSale
     } = useProductsList()
 
-    const {stockStatus, setStockStatus, filteredProducts,
-        getRowClass, getStockStatusLabel} = useProductsTable(products)
+    const {stockStatus, setStockStatus,
+        getRowClass, getStockStatusLabel} = useProductsTable()
 
     const filterFields = useProductsFilters({
         filters, updateFilters, setStockStatus, stockStatus
@@ -32,17 +32,18 @@ export default function ProductsPage(){
     })
 
     const handleFilter = async () => {
-        await fetchProducts(true, filters)
+        await fetchProducts(true, filters, stockStatus)
     }
 
     const handleSave = async () => {
-        await fetchProducts(true, filters)
+        await fetchProducts(true, filters, stockStatus)
     }
 
     return(
         <div className="container-fluid">
             <PageHeader
                 title="Produkty"
+                showTitle={false}
                 actionLabel="Pridat produkty"
                 onAction={openCreate}
             />
@@ -52,9 +53,9 @@ export default function ProductsPage(){
                 onSubmit={handleFilter}
             />
 
-            <Table<Product>
+            <FilteredTable<Product> endpoint="/api/admin/products" onReload={async () => { await handleFilter() }}
                 columns={columns}
-                data={filteredProducts}
+                data={products}
                 getRowKey={(product) => product.id}
                 loading={loading}
                 error={loadError}

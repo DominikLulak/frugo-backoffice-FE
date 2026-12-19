@@ -1,10 +1,10 @@
 import type {Country, CountryCreateDto} from "../types/referenceData.ts";
-import {apiRequest} from "./ApiClient.ts";
+import {apiRequest, buildQueryString} from "./ApiClient.ts";
 
-export const getCountries = async (): Promise<Country[]> => {
+export const getCountries = async (filters: {code?: string; name?: string} = {}): Promise<Country[]> => {
 
     return apiRequest<Country[]>(
-        `/api/admin/countries`
+        `/api/admin/countries${buildQueryString(filters)}`
     )
 }
 

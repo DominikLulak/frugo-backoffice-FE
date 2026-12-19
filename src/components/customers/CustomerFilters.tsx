@@ -34,7 +34,7 @@ export default function CustomerFilters({
     onSubmit
 }:Props){
     return(
-        <div className="row g-2 mb-4">
+        <div className="row g-2 mb-4 legacy-filter-form">
             <FormInput
                 value={name}
                 onChange={onNameChange}

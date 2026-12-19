@@ -6,7 +6,7 @@ import useOrderModal from "../../../hooks/orders/useOrderModal.ts";
 import useOrderTableColumns from "../../../hooks/orders/useOrderTableColumns.tsx";
 import PageHeader from "../../../components/common/PageHeader.tsx";
 import Filters from "../../../components/common/filters/Filters.tsx";
-import Table from "../../../components/common/Table.tsx";
+import FilteredTable from "../../../components/common/FilteredTable.tsx";
 import OrderCreateModal from "../../../components/orders/OrderCreateModal.tsx";
 import {downloadOrderPdf} from "../../../api/OrdersApi.ts";
 
@@ -49,6 +49,7 @@ export default function OrdersPage(){
         <div className="container-fluid">
             <PageHeader
                 title="Objednavky"
+                showTitle={false}
                 actionLabel="Vytvorit novou objednavku"
                 onAction={openCreate}
             />
@@ -57,7 +58,7 @@ export default function OrdersPage(){
                 onSubmit={handleFilter}
             />
 
-            <Table<Order>
+            <FilteredTable<Order> endpoint="/api/admin/orders" onReload={async () => { await handleFilter() }}
                 columns={columns}
                 data={orders}
                 getRowKey={(order) => order.id}

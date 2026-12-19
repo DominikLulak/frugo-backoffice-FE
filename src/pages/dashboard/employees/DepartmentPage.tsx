@@ -5,9 +5,11 @@ import DepartmentModal from "../../../components/employees/modal/department/Depa
 import PageHeader from "../../../components/common/PageHeader.tsx";
 import DepartmentEditModal from "../../../components/employees/modal/department/DepartmentEditModal.tsx";
 import useDepartment from "../../../hooks/department/useDepartment.ts";
-import Table, {type TableColumn} from "../../../components/common/Table.tsx";
+import FilteredTable, {type TableColumn} from "../../../components/common/FilteredTable.tsx";
 import DetailButton from "../../../components/common/buttons/DetailButton.tsx";
 import EditButton from "../../../components/common/buttons/EditButton.tsx";
+import Filters, {createTextFilterFields} from "../../../components/common/filters/Filters.tsx";
+import type {DepartmentFilters} from "../../../hooks/department/useDepartment.ts";
 
 export default function DepartmentPage(){
     const{
@@ -16,6 +18,10 @@ export default function DepartmentPage(){
         loading,
         loadError
     } = useDepartment()
+    const [filters, setFilters] = useState<DepartmentFilters>({code: "", name: "", description: ""});
+    const filterFields = createTextFilterFields(filters,
+        {code: "Kód oddělení", name: "Název oddělení", description: "Popis"},
+        (field, value) => setFilters(previous => ({...previous, [field]: value})));
 
     const [selectedDepartment, setSelectedDepartment] = useState<DepartmentDetail | null>(null)
 
@@ -86,11 +92,14 @@ export default function DepartmentPage(){
         <div className="container-fluid">
             <PageHeader
                 title="Seznam oddeleni"
+                showTitle={false}
                 actionLabel="Pridat oddeleni"
                 onAction={openCreateModal}
             />
 
-            <Table<Department>
+            <Filters fields={filterFields} onSubmit={() => void fetchDepartments(filters)} />
+
+            <FilteredTable<Department> endpoint="/api/admin/departments" onReload={async () => { await fetchDepartments(filters) }}
                 columns={columns}
                 data={departments}
                 getRowKey={(department) => department.id}
@@ -113,7 +122,7 @@ export default function DepartmentPage(){
                 show={showModal}
                 department={editingDepartment}
                 onClose={closeModal}
-                onSaved={() => fetchDepartments()}
+                onSaved={() => fetchDepartments(filters)}
             />
         </div>
     )

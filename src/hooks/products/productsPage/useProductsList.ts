@@ -2,6 +2,7 @@ import useProducts from "../useProducts.ts";
 import {useState} from "react";
 import type {Product} from "../../../types/product.ts";
 import {getProducts, setProductForSale} from "../../../api/ProductApi.ts";
+import type {StockStatus} from "./useProductsTable.ts";
 
 export type ProductFilterState = {
     category: string;
@@ -43,7 +44,8 @@ export default function useProductsList(){
 
     const fetchProducts = async (
         applyFilters = false,
-        filterValues: ProductFilterState = filters
+        filterValues: ProductFilterState = filters,
+        stockStatus: StockStatus = "ALL"
     ) => {
         try{
             setFilterLoading(true)
@@ -58,6 +60,7 @@ export default function useProductsList(){
                 filterValues.category,
                 filterValues.productType,
                 filterValues.productCode,
+                stockStatus,
             )
 
             setProducts(data)

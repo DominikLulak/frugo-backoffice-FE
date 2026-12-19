@@ -6,7 +6,9 @@ export const getStockMovements = async (
     etiNumber: string = "",
     fromLocation: string = "",
     toLocation: string = "",
-    employeeNumber: string = ""
+    employeeNumber: string = "",
+    createdAt: string = "",
+    quantity: string = ""
 ):Promise<StockMovement[]> => {
     const params = new URLSearchParams()
 
@@ -15,6 +17,8 @@ export const getStockMovements = async (
     if(fromLocation) params.append("fromLocation", fromLocation)
     if(toLocation) params.append("toLocation", toLocation)
     if(employeeNumber) params.append("employeeNumber", employeeNumber)
+    if(createdAt) params.append("createdAt", createdAt)
+    if(quantity) params.append("quantity", quantity)
 
     const query = params.toString()
     const endpoint = `/api/admin/stockMovements${query ? `?${query}` : ""}`

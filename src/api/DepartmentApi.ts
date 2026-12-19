@@ -4,11 +4,11 @@ import type {
     DepartmentDetail,
     JobPositionDetail, JobPositionCreateDto
 } from "../types/department.ts";
-import {apiRequest} from "./ApiClient.ts";
+import {apiRequest, buildQueryString} from "./ApiClient.ts";
 
-export const getDepartments = async ():Promise<Department[]> => {
+export const getDepartments = async (filters: {code?: string; name?: string; description?: string} = {}):Promise<Department[]> => {
     return apiRequest<Department[]>(
-        `/api/admin/departments`
+        `/api/admin/departments${buildQueryString(filters)}`
     )
 }
 

@@ -2,9 +2,8 @@ import type {PurchaseOrderStatusHistory} from "../../../types/event.ts";
 import usePOStatusHistoryList from "../../../hooks/event/purchaseOrderStatusHistory/usePOStatusHistoryList.ts";
 import usePOStatusHistoryFilters from "../../../hooks/event/purchaseOrderStatusHistory/usePOStatusHistoryFilters.ts";
 import usePOStatusHistoryColumns from "../../../hooks/event/purchaseOrderStatusHistory/usePOStatusHistoryColumns.ts";
-import PageHeader from "../../../components/common/PageHeader.tsx";
 import Filters from "../../../components/common/filters/Filters.tsx";
-import Table from "../../../components/common/Table.tsx";
+import FilteredTable from "../../../components/common/FilteredTable.tsx";
 
 export default function PurchaseOrderStatusHistoryPage(){
     const {statusHistories, filters, fetchStatusHistories, updateFilters, loading, loadError} = usePOStatusHistoryList()
@@ -21,16 +20,12 @@ export default function PurchaseOrderStatusHistoryPage(){
 
     return(
         <div className="container-fluid">
-            <PageHeader
-                title="Zmeny stavu nakupni objednavky"
-            />
-
             <Filters
                 fields={filteredFields}
                 onSubmit={handleFilter}
             />
 
-            <Table<PurchaseOrderStatusHistory>
+            <FilteredTable<PurchaseOrderStatusHistory> endpoint="/api/admin/purchaseOrderStatusHistories" onReload={async () => { await handleFilter() }}
                 columns={columns}
                 data={statusHistories}
                 getRowKey={(statusHistory) => statusHistory.id}
