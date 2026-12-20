@@ -1,5 +1,6 @@
 import type {TableColumn} from "../../../components/common/Table.tsx";
 import type {PurchaseOrderStatusHistory} from "../../../types/event.ts";
+import {formatDateTime} from "../../../utils/formatDateTime.ts";
 
 export default function usePOStatusHistoryColumns():TableColumn<PurchaseOrderStatusHistory>[]{
     return [
@@ -21,7 +22,7 @@ export default function usePOStatusHistoryColumns():TableColumn<PurchaseOrderSta
         {
             key: "changedAt",
             header: "Datum zmeny",
-            render: (statusHistory) => statusHistory.changedAt.replace("T", " ").substring(0,19)
+            render: (statusHistory) => formatDateTime(statusHistory.changedAt)
         },
         {
             key: "employeeName",

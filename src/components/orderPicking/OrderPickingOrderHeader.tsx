@@ -1,11 +1,9 @@
 import type {OrderPickingDetailDto} from "../../types/orderPicking.ts";
+import {formatDateTime} from "../../utils/formatDateTime.ts";
 
 type OrderPickingOrderHeaderProps = {
     detail: OrderPickingDetailDto
 }
-
-const formatDate = (date: string): string =>
-    date.replace("T", " ").slice(0, 16);
 
 export default function OrderPickingOrderHeader({
     detail
@@ -31,7 +29,7 @@ export default function OrderPickingOrderHeader({
                 <div className="row g-3">
                     <div className="col-md-4">
                         <small className="text-muted">Vytvoreno</small>
-                        <div>{formatDate(detail.createdAt)}</div>
+                        <div>{formatDateTime(detail.createdAt)}</div>
                     </div>
 
                     <div className="col-md-4">

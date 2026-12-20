@@ -1,5 +1,6 @@
 import type {KeyValueRow} from "../../../components/common/KeyValueTable.tsx";
 import type {OrderDetail} from "../../../types/order.ts";
+import {formatDateTime} from "../../../utils/formatDateTime.ts";
 
 export type OrderDetailSection = {
     title: string;
@@ -15,8 +16,7 @@ export default function useOrderDetailSection(
             rows:[
                 {label: "Cislo objednavky", value: order.orderNumber},
                 {label: "Nazev zakaznik", value: order.customerName},
-                {label: "Datum vytvoreni", value: order.createdAt.replace("T", " ").substring(0,19)},
-                {label: "Datum vytvoreni", value: order.createdAt},
+                {label: "Datum vytvoreni", value: formatDateTime(order.createdAt)},
                 {label: "Stav", value: order.statusCode},
             ]
         }

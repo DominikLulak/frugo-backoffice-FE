@@ -1,6 +1,7 @@
 import type {StockMovement} from "../../../types/event.ts";
 import type {TableColumn} from "../../../components/common/Table.tsx";
 import DetailButton from "../../../components/common/buttons/DetailButton.tsx";
+import {formatDateTime} from "../../../utils/formatDateTime.ts";
 
 type Props = {
     onDetail: (stockMovement: StockMovement) => void;
@@ -21,7 +22,7 @@ export default function useStockMovementColumns({onDetail}:Props):TableColumn<St
         {
             key: "createdAt",
             header: "Vytvoreno",
-            render: (stockMovement) => stockMovement.createdAt
+            render: (stockMovement) => formatDateTime(stockMovement.createdAt)
         },
         {
             key: "quantity",
