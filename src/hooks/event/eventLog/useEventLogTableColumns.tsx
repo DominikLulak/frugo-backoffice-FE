@@ -1,6 +1,7 @@
 import type {EventLog} from "../../../types/event.ts";
 import type {TableColumn} from "../../../components/common/Table.tsx";
 import DetailButton from "../../../components/common/buttons/DetailButton.tsx";
+import {formatDateTime} from "../../../utils/formatDateTime.ts";
 
 type Props = {
     onDetail: (eventLog: EventLog) => void;
@@ -21,7 +22,7 @@ export default function useEventLogTableColumns({onDetail}:Props):TableColumn<Ev
         {
             key: "startedAt",
             header: "Vytvoreno",
-            render: (eventLog) => eventLog.startedAt
+            render: (eventLog) => formatDateTime(eventLog.startedAt)
         },
         {
             key: "employeeName",

@@ -1,5 +1,6 @@
 import type {KeyValueRow} from "../../../components/common/KeyValueTable.tsx";
 import type {EventLogDetail} from "../../../types/event.ts";
+import {formatDateTime} from "../../../utils/formatDateTime.ts";
 
 export type EventLogSection = {
     title: string;
@@ -14,8 +15,8 @@ export default function useEventLogSection(
             title: "Zakladni informace",
             rows: [
                 {label: "ID", value: eventLog.id},
-                {label: "Datum a cas", value: eventLog.startedAt},
-                {label: "Datum dokonceni", value: eventLog.finishedAt ?? "-"},
+                {label: "Datum a cas", value: formatDateTime(eventLog.startedAt)},
+                {label: "Datum dokonceni", value: formatDateTime(eventLog.finishedAt) ?? "-"},
                 {label: "Stav", value: eventLog.status},
                 {label: "Kod udalosti", value: eventLog.eventCode},
                 {label: "Nazev udalosti", value: eventLog.eventName}

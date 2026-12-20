@@ -1,5 +1,6 @@
 import type {KeyValueRow} from "../../components/common/KeyValueTable.tsx";
 import type {StockItemDetail} from "../../types/stock.ts";
+import {formatDateTime} from "../../utils/formatDateTime.ts";
 
 export type StockItemDetailSection = {
     title: string;
@@ -37,7 +38,7 @@ export default function useStockItemDetailSection(
             title: "Puvod a expirace",
             rows: [
                 {label: "Zeme puvodu", value: stockItem.countryOfOrigin},
-                {label: "Datum prijmu", value: stockItem.receivedAt.replace("T", " ").substring(0,19)},
+                {label: "Datum prijmu", value: formatDateTime(stockItem.receivedAt)},
                 {label: "Datum expirace", value: stockItem.expirationDate},
             ]
         },

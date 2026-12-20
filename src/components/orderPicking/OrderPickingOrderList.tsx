@@ -1,4 +1,5 @@
 import type {PickingOrderListDto} from "../../types/orderPicking.ts";
+import { formatDateTime } from "../../utils/formatDateTime.ts";
 
 type OrderPickingOrderListProps = {
     orders: PickingOrderListDto[];
@@ -8,9 +9,6 @@ type OrderPickingOrderListProps = {
     onSelect: (orderId: number) => void;
     onRefresh: () => void;
 }
-
-const formatDate = (date: string):string =>
-    date.replace("T", " ").slice(0, 16);
 
 export default function OrderPickingOrderList({
     orders, selectedOrderId, loading, disabled, onSelect, onRefresh
@@ -70,7 +68,7 @@ export default function OrderPickingOrderList({
                             </div>
 
                             <div className="small opacity-75">
-                                {formatDate(order.createdAt)}
+                                {formatDateTime(order.createdAt, false)}
                                 {" · "}
                                 Zbyva {order.totalRemainingQuantity} kg
                             </div>

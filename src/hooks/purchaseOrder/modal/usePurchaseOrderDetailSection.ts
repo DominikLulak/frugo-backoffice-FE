@@ -1,5 +1,6 @@
 import type {KeyValueRow} from "../../../components/common/KeyValueTable.tsx";
 import type {PurchaseOrderDetail} from "../../../types/purchaseOrder.ts";
+import {formatDateTime} from "../../../utils/formatDateTime.ts";
 
 export type PurchaseOrderDetailSection = {
     title: string;
@@ -16,7 +17,7 @@ export default function usePurchaseOrderDetailSection(
                 {label: "Cislo objednavky", value: purchaseOrder.purchaseOrderNumber},
                 {label: "Nazev dodavatele", value: purchaseOrder.supplierName},
                 {label: "Interni kod dodavatele", value: purchaseOrder.supplierInternalCode},
-                {label: "Vytvoreno", value: purchaseOrder.createdAt.replace("T", " ").substring(0,19)},
+                {label: "Vytvoreno", value: formatDateTime(purchaseOrder.createdAt)},
                 {label: "Jmeno zamestnance", value: purchaseOrder.employeeName},
                 {label: "Stav", value: purchaseOrder.statusCode},
             ]

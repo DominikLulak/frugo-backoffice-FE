@@ -2,6 +2,7 @@ import type {EventLogDetail} from "../../types/event.ts";
 import useEventLogSection from "../../hooks/event/eventLog/useEventLogSection.ts";
 import BaseModal from "../common/modal/BaseModal.tsx";
 import KeyValueTable from "../common/KeyValueTable.tsx";
+import {formatDateTime} from "../../utils/formatDateTime.ts";
 
 type Props = {
     eventLog: EventLogDetail;
@@ -90,12 +91,12 @@ export default function EventLogModal({
                                 </div>
 
                                 <div className="small text-muted">
-                                    Zahajeno: {step.createdAt}
+                                    Zahajeno: {formatDateTime(step.createdAt)}
                                 </div>
 
                                 {step.finishedAt && (
                                     <div className="small text-muted">
-                                        Dokonceno: {step.finishedAt}
+                                        Dokonceno: {formatDateTime(step.finishedAt)}
                                     </div>
                                 )}
 

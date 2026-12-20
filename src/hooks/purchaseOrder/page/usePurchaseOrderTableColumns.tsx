@@ -3,6 +3,7 @@ import type {TableColumn} from "../../../components/common/Table.tsx";
 import DetailButton from "../../../components/common/buttons/DetailButton.tsx";
 import DeleteButton from "../../../components/common/buttons/DeleteButton.tsx";
 import PdfButton from "../../../components/common/buttons/PdfButton.tsx";
+import { formatDateTime } from "../../../utils/formatDateTime.ts";
 
 type Props = {
     onDetail: (purchaseOrder: PurchaseOrder) => void;
@@ -25,7 +26,7 @@ export default function usePurchaseOrderTableColumns({onDetail, onDelete, onDown
         {
             key: "createdAt",
             header: "Datum vytvoreni",
-            render: (purchaseOrder) => purchaseOrder.createdAt.replace("T", " ").substring(0,19)
+            render: (purchaseOrder) => formatDateTime(purchaseOrder.createdAt)
         },
         {
             key: "employeeName",

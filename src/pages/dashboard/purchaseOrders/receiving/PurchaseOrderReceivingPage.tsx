@@ -8,6 +8,7 @@ import PurchaseOrderReceivingTable
     from "../../../../components/purchaseOrders/receiving/PurchaseOrderReceivingTable.tsx";
 import {useState} from "react";
 import QrScannerModal from "../../../../components/common/scanner/QrScannerModal.tsx";
+import {formatDateTime} from "../../../../utils/formatDateTime.ts";
 
 export default function PurchaseOrderReceivingPage() {
     const [showQrScanner, setShowQrScanner] = useState(false)
@@ -169,7 +170,7 @@ export default function PurchaseOrderReceivingPage() {
                                     </small>
 
                                     <div className="fw-semibold">
-                                        {purchaseOrder.createdAt.replace("T", " ").substring(0,19)}
+                                        {formatDateTime(purchaseOrder.createdAt)}
                                     </div>
                                 </div>
 

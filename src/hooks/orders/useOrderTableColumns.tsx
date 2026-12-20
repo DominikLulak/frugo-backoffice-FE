@@ -2,6 +2,7 @@ import type {Order} from "../../types/order.ts";
 import type {TableColumn} from "../../components/common/Table.tsx";
 import DetailButton from "../../components/common/buttons/DetailButton.tsx";
 import PdfButton from "../../components/common/buttons/PdfButton.tsx";
+import {formatDateTime} from "../../utils/formatDateTime.ts";
 
 type Props = {
     onDetail: (order: Order) => void;
@@ -23,7 +24,7 @@ export default function useOrderTableColumns({onDetail, onDownloadPdf}:Props):Ta
         {
             key: "createdAt",
             header: "Datum vytvorerni",
-            render: (order) => order.createdAt.replace("T", " ").substring(0,19)
+            render: (order) => formatDateTime(order.createdAt)
         },
         {
             key: "statusCode",
